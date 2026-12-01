@@ -82,6 +82,10 @@ ol.steps li::before{content:counter(s);width:26px;height:26px;border-radius:50%;
 ol.steps li.done::before{content:"✓";background:var(--C);border-color:var(--C);color:#fff}
 ol.steps li.done .sname{text-decoration:line-through;color:var(--muted)}
 .thumb{width:52px;height:52px;border-radius:14px;object-fit:cover;background:#eee;display:block}
+.webimg{object-fit:contain!important;background:#fff!important;border:1px solid var(--line)}
+.thumb.webimg{padding:3px}.prod .pimg.webimg{padding:14px;border:0;border-bottom:1px solid var(--line)}.sheet .simg.webimg{padding:18px;aspect-ratio:16/10}
+.wt{display:grid;gap:10px}.wrow{display:grid;grid-template-columns:44px 1fr auto;gap:12px;align-items:center;padding:12px 14px}.wrow h4{margin:0;font-size:15px}.wrow p{margin:2px 0 0;font-size:13px;color:var(--muted)}
+.wbadge{font-size:12px;font-weight:700;padding:5px 10px;border-radius:999px;white-space:nowrap}.w-am{background:#fff1d6;color:#9a6a00}.w-pm{background:#e7e2f5;color:#5b4590}.w-ampm{background:#e3f0e7;color:#3d6b4f}
 .ph{display:flex;align-items:center;justify-content:center;color:#fff;font:700 13px Fraunces,serif;text-align:center;line-height:1.05;padding:4px}
 .sname{font-weight:600}
 .samt{font-size:13px;color:var(--accent);font-weight:500}
@@ -183,7 +187,7 @@ footer{padding:30px 0 50px;color:var(--muted);font-size:13px;text-align:center}
       </div>
     </div>
     <nav class="sec">
-      <a href="#hoje">Hoje</a><a href="#calendario">Calendário</a><a href="#noites">Tipos de noite</a><a href="#produtos">Produtos</a><a href="#dicas">Dicas</a><a href="#pausar">Quando pausar</a>
+      <a href="#hoje">Hoje</a><a href="#calendario">Calendário</a><a href="#noites">Tipos de noite</a><a href="#horario">Manhã ou noite?</a><a href="#produtos">Produtos</a><a href="#dicas">Dicas</a><a href="#pausar">Quando pausar</a>
     </nav>
   </div>
 </header>
@@ -247,6 +251,11 @@ footer{padding:30px 0 50px;color:var(--muted);font-size:13px;text-align:center}
     <div class="types" id="types"></div>
   </section>
 
+  <section id="horario">
+    <div class="sh"><h2>Manhã ou noite?</h2><small>O que pode ir de dia sem risco de manchar</small></div>
+    <div class="wt" id="whenList"></div>
+  </section>
+
   <section id="produtos">
     <div class="sh"><h2>Produtos</h2><small>Toque para ver para que serve e como usar</small></div>
     <div class="prods" id="prods"></div>
@@ -270,72 +279,72 @@ footer{padding:30px 0 50px;color:var(--muted);font-size:13px;text-align:center}
 <script>
 /* ---------- PRODUTOS ---------- */
 const P={
- oleo:{brand:"Skin1004",name:"Madagascar Centella Light Cleansing Oil",img:"oleo.jpg",short:"Óleo de limpeza",
+ oleo:{brand:"Skin1004",name:"Madagascar Centella Light Cleansing Oil",img:"oleo.jpg",web:"https://media.ulta.com/i/ulta/2626858?w=700&h=700&fmt=auto",when:"pm",whenTxt:"Noite, para tirar protetor e sujeira. De manhã basta água.",short:"Óleo de limpeza",
   what:"Óleo de limpeza leve com centella asiática, que acalma.",
   why:"Dissolve protetor solar, maquiagem e oleosidade sem ressecar. É o primeiro passo de toda noite.",
   how:"2–3 pumps no rosto SECO, massageie por 1 minuto, molhe as mãos e continue massageando até ficar leitoso (emulsionar). Enxágue bem.",
   care:"Não aplique no rosto molhado, porque perde a eficácia."},
- limpador:{brand:"A comprar",name:"Limpador suave (gel ou espuma)",img:null,ph:"gel",color:"#9fb3c8",short:"Limpador suave",
+ limpador:{brand:"Sugestão · La Roche-Posay",name:"Toleriane Hydrating Gentle Cleanser",img:null,ph:"gel",color:"#9fb3c8",web:"https://media.ulta.com/i/ulta/2577602?w=700&h=700&fmt=auto",when:"ampm",whenTxt:"Manhã e noite. Sabonete suave não mancha nem sensibiliza.",short:"Limpador suave",
   what:"Um sabonete facial suave, de pH baixo, sem sulfatos agressivos.",
-  why:"Completa a dupla limpeza à noite (depois do óleo) e pode ser usado de manhã. Ainda não está na sua lista, então vale comprar.",
+  why:"Completa a dupla limpeza à noite (depois do óleo) e pode ser usado de manhã. Ainda não está na sua lista: o Toleriane é uma sugestão (suave, com ceramida e niacinamida), mas qualquer limpador suave serve.",
   how:"Uma pequena quantidade com água, massagear 30 s e enxaguar. De manhã, só água também serve.",
   care:"Evite sabonetes que deixam a pele \"rangendo\"; isso piora a descamação."},
- celimaxPad:{brand:"Celimax",name:"Pore + Dark Spot Brightening Pad",img:"celimax-pad.jpg",short:"Pad clareador",
+ celimaxPad:{brand:"Celimax",name:"Pore + Dark Spot Brightening Pad",img:"celimax-pad.jpg",web:"https://media.ulta.com/i/ulta/2650396?w=700&h=700&fmt=auto",when:"ampm",whenTxt:"A marca libera uso diário, manhã e noite. Tem ácidos suaves, então de manhã o protetor é obrigatório. No plano ele fica nas manhãs e nunca vai junto com o retinal.",short:"Pad clareador",
   what:"Pads com ácido tranexâmico, niacinamida, Melazero V2, ácido hialurônico e ácidos suaves de frutas (AHA, BHA e PHA).",
   why:"Clareia manchas (o tranexâmico age na produção e na migração da melanina), refina poros e dá viço.",
   how:"Passe no rosto limpo, evitando os olhos. Para manchas, pode deixar 3–5 min em cima da área como mini-máscara.",
   care:"Tem ácidos suaves: não use na mesma noite do retinal nem no dia de esfoliação."},
- niacinamida:{brand:"The Ordinary",name:"Niacinamide 10% + Zinc 1%",img:"niacinamida.jpg",short:"Niacinamida",
+ niacinamida:{brand:"The Ordinary",name:"Niacinamide 10% + Zinc 1%",img:"niacinamida.jpg",web:"https://media.ulta.com/i/ulta/2551167?w=700&h=700&fmt=auto",when:"ampm",whenTxt:"A The Ordinary indica manhã e noite. Não deixa a pele sensível ao sol. No plano entra de manhã.",short:"Niacinamida",
   what:"Sérum de niacinamida (vitamina B3) 10% com zinco.",
   why:"Uniformiza o tom, ajuda nas manchas, controla oleosidade, fortalece a barreira e melhora a aparência dos poros.",
   how:"2–3 gotas espalhadas no rosto, antes do sérum e do creme.",
   care:"Em algumas peles 10% avermelha: se acontecer, use em dias alternados ou misturado ao creme. A caixa parece antiga: se o produto mudou de cor, cheiro ou textura, ou tem mais de 12 meses aberto, descarte."},
- aplbSerum:{brand:"APLB",name:"Liposome Collagen LX Serum",img:"aplb-serum.jpg",short:"Sérum de colágeno",
+ aplbSerum:{brand:"APLB",name:"Liposome Collagen LX Serum",img:"aplb-serum.jpg",web:"https://glamglobal.com/cdn/shop/files/product_images_1752824105.160724783160493_15901800581752912105_014cc057-c6b8-4ab7-ba3e-1202990c80f7.jpg?v=1777033713&width=800",when:"ampm",whenTxt:"Manhã e noite. Só hidratação, sem risco de manchar.",short:"Sérum de colágeno",
   what:"Sérum com colágeno em lipossomas, centella e extratos calmantes (lótus, artemísia, arroz).",
   why:"Hidrata, acalma e dá viço. É o 'sérum curinga' que entra em todas as rotinas sem irritar.",
   how:"2–3 gotas, pressionando com as palmas até absorver.",
   care:"Pode usar todos os dias, manhã e noite."},
- aplbCreme:{brand:"APLB",name:"Hyaluronic Acid Ceramide HA B5 Cream",img:"aplb-creme.jpg",short:"Hidratante leve",
+ aplbCreme:{brand:"APLB",name:"Hyaluronic Acid Ceramide HA B5 Cream",img:"aplb-creme.jpg",web:"https://www.dodoskin.com/cdn/shop/files/cre.jpg?v=1718329347&width=800",when:"ampm",whenTxt:"Manhã e noite. Hidratante sem ativos fotossensibilizantes.",short:"Hidratante leve",
   what:"Creme leve com ácido hialurônico, ceramidas e pantenol (B5).",
   why:"Hidrata e reforça a barreira sem pesar, e fica ótimo por baixo do protetor solar.",
   how:"Uma quantidade do tamanho de uma avelã no rosto e em volta dos olhos.",
   care:"Nas 2 primeiras semanas também serve de 'sanduíche' antes do retinal, para reduzir a irritação."},
- cicaplast:{brand:"La Roche-Posay",name:"Cicaplast Baume B5+",img:null,ph:"B5+",color:"#4f7fb8",short:"Cicaplast",
+ cicaplast:{brand:"La Roche-Posay",name:"Cicaplast Baume B5+",img:null,ph:"B5+",color:"#4f7fb8",web:"https://media.ulta.com/i/ulta/2570171?w=700&h=700&fmt=auto",when:"ampm",whenTxt:"Manhã e noite. Reparador, pode usar quantas vezes precisar.",short:"Cicaplast",
   what:"Bálsamo reparador com pantenol 5%, madecassoside e manteiga de karité.",
   why:"Repara e protege a barreira. Na pele com melasma, menos irritação significa menos risco de a mancha escurecer.",
   how:"De dia, camada FINA (é mais denso), espalhada bem antes do protetor. À noite pode ser mais generosa onde a pele estiver sensível.",
   care:"Se sentir pesado de dia, use só nas áreas secas e deixe o rosto todo para a noite."},
- pdrn:{brand:"Sungboon Editor",name:"Alaska Salmon PDRN Barrier Cream",img:"pdrn.jpg",short:"Creme barreira PDRN",
+ pdrn:{brand:"Sungboon Editor",name:"Alaska Salmon PDRN Barrier Cream",img:"pdrn.jpg",web:"https://media.ulta.com/i/ulta/2644057?w=700&h=700&fmt=auto",when:"ampm",whenTxt:"Serve para os dois horários. No plano ele fecha a noite.",short:"Creme barreira PDRN",
   what:"Creme barreira ultra-hidratante com PDRN (DNA de salmão).",
   why:"O PDRN ajuda na regeneração e na reparação da pele. É o creme que \"fecha\" a rotina da noite e segura a hidratação durante o retinal.",
   how:"Uma camada no rosto todo, por último. Camada mais generosa se estiver descamando.",
   care:"Usar toda noite."},
- retinal:{brand:"Celimax",name:"Retinal Shot Tightening Booster",img:"retinal.jpg",short:"Retinal 0,1%",
-  what:"Retinal 0,1% + pantenol 1% + Matrixyl 3000 3% (peptídeos).",
+ retinal:{brand:"Celimax",name:"Retinal Shot Tightening Booster",img:"retinal.jpg",web:"https://media.ulta.com/i/ulta/2650371?w=700&h=700&fmt=auto",when:"pm",whenTxt:"SÓ À NOITE: a marca indica uso noturno. Retinoide deixa a pele mais sensível ao sol, e usar de dia aumenta o risco de irritação e mancha.",short:"Retinal 0,1%",
+  what:"Retinal 0,1% + pantenol 1% + Matrixyl 3000 3% (peptídeos), com micro-espículas (sistema A-Shot) que ajudam o retinal a penetrar mais. Nos EUA ele é vendido como The Vita-A Retinal 0.1% Shot Booster.",
   why:"O retinal é a forma de vitamina A mais próxima do ácido retinoico, mais potente que o retinol. Acelera a renovação, estimula colágeno (firmeza), suaviza linhas e ajuda a clarear manchas. Os peptídeos reforçam o efeito firmador.",
-  how:"Com o rosto 100% SECO, um grão de ervilha para o rosto todo. Evite cantos do nariz, da boca e a área dos olhos.",
-  care:"Só à noite. Protetor no dia seguinte é obrigatório. Descamação leve nas primeiras semanas é normal. Não usar na gravidez, se tentante ou amamentando."},
- numbuzin:{brand:"numbuzin",name:"No.9 NAD+ Retinol Volumetox Eye Cream",img:"numbuzin.jpg",short:"Creme de olhos retinol",
+  how:"Com o rosto 100% SECO, pouca quantidade: a marca fala em pontinhos pequenos espalhados. Evite cantos do nariz, da boca e a área dos olhos. Lave as mãos depois.",
+  care:"Só à noite. Protetor no dia seguinte é obrigatório. A marca orienta noite sim, noite não nas 2 primeiras semanas. Pode deixar a pele levemente amarelada (sai na limpeza). Descamação leve no começo é normal. Não usar na gravidez, se tentante ou amamentando."},
+ numbuzin:{brand:"numbuzin",name:"No.9 NAD+ Retinol Volumetox Eye Cream",img:"numbuzin.jpg",web:"https://media.ulta.com/i/ulta/2656183?w=700&h=700&fmt=auto",when:"pm",whenTxt:"Só à noite, porque tem retinol.",short:"Creme de olhos retinol",
   what:"Creme para olhos com retinol, NAD+ e 50 peptídeos.",
   why:"Trata linhas finas e firmeza da pele fina ao redor dos olhos, com uma formulação pensada para essa área.",
   how:"Um grão de arroz para os DOIS olhos. Aplique batendo com o dedo anelar sobre o osso orbital, sem chegar na pálpebra móvel nem na linha dos cílios.",
   care:"Só nas noites de retinal, assim os olhos descansam junto com o rosto."},
- anua:{brand:"Anua",name:"Collagen Retinol Refining Gua Sha Cream",img:"anua.jpg",short:"Creme retinol (pescoço)",
+ anua:{brand:"Anua",name:"Collagen Retinol Refining Gua Sha Cream",img:"anua.jpg",web:"https://media.ulta.com/i/ulta/2658582?w=700&h=700&fmt=auto",when:"pm",whenTxt:"Tem retinol. A marca até permite de dia com protetor, mas no plano fica só à noite para não arriscar manchas no pescoço e colo.",short:"Creme retinol (pescoço)",
   what:"Creme com retinol e colágeno, com ponta de gua sha.",
   why:"O pescoço e o colo também envelhecem e mancham. O retinol aqui dá firmeza, e o movimento de gua sha ajuda a drenar.",
   how:"Nas noites de retinal, no pescoço e colo, deslizando a ponta de baixo para cima.",
   care:"NÃO usar no rosto junto com o retinal Celimax: seria retinoide em dobro."},
- zeroPore:{brand:"medicube",name:"Zero Pore Pad",img:"zero-pore.jpg",short:"Pad esfoliante AHA/BHA",
+ zeroPore:{brand:"medicube",name:"Zero Pore Pad",img:"zero-pore.jpg",web:"https://media.ulta.com/i/ulta/2645351?w=700&h=700&fmt=auto",when:"pm",whenTxt:"Só à noite. O AHA aumenta a sensibilidade ao sol por até uma semana depois do uso, então o protetor tem que ser rigoroso.",short:"Pad esfoliante AHA/BHA",
   what:"Pads com AHA e BHA, além de pantenol, alantoína e hialuronato de sódio.",
   why:"Esfoliação química: tira células mortas, desobstrui poros e melhora a textura e o viço.",
   how:"À noite, passe no rosto limpo e seco, evitando olhos e boca. Espere secar antes do sérum.",
   care:"Nunca na mesma noite do retinal. Ardência forte significa que é para tirar e lavar."},
- exosome:{brand:"medicube",name:"One Day Exosome Shot 7500",img:"exosome.jpg",short:"Exosome Shot (espículas)",
+ exosome:{brand:"medicube",name:"One Day Exosome Shot 7500",img:"exosome.jpg",web:"https://media.ulta.com/i/ulta/2645367?w=700&h=700&fmt=auto",when:"pm",whenTxt:"Só à noite. Deixa a pele sensibilizada e avermelhada por um tempo, e de dia isso favorece mancha.",short:"Exosome Shot (espículas)",
   what:"Espículas (micro-agulhas naturais de esponja) revestidas de exossomo, mais AHA/BHA/PHA.",
   why:"Funciona como um \"microagulhamento\" cosmético: refina poros e textura.",
   how:"Rosto limpo e seco, camada fina, pressionando sem esfregar. Evite olhos e lábios. Depois, só creme barreira.",
   care:"Formigar e esquentar é esperado; ardência forte não é. Nunca na noite antes ou depois do retinal, nem junto de ácidos. Faça teste em área pequena antes."},
- protetor:{brand:"La Roche-Posay",name:"Protetor solar Anthelios FPS 50+",img:null,ph:"FPS<br>50+",color:"#e08a3c",short:"Protetor solar",
+ protetor:{brand:"La Roche-Posay",name:"Anthelios (seu protetor La Roche-Posay)",img:null,ph:"FPS<br>50+",color:"#e08a3c",web:"https://media.ulta.com/i/ulta/2570181?w=700&h=700&fmt=auto",when:"am",whenTxt:"Toda manhã, e reaplicar durante o dia.",short:"Protetor solar",
   what:"Seu protetor solar La Roche-Posay.",
   why:"É o passo mais importante: sem ele, retinal e clareadores não funcionam e as manchas voltam.",
   how:"A quantidade de dois dedos cheios para o rosto e o pescoço. Reaplique se sair de casa ou ficar perto de janela.",
@@ -360,7 +369,7 @@ const PEOPLE={
   plan:"RCCRCCC"+"RCCRCEC"+"RCRCCXC"+"RCRCOCE"+"RCRC",
   after:w=> w%2===0 ? "RCRCRCE" : "RCRCCXC",
   phase:ds=>["Semana 1 · Adaptação","Semana 2 · Entra a esfoliação","Semana 3 · Teste do Exosome","Semana 4 · Retinal 3x, se a pele permitir"][Math.floor(ds/7)] || "Manutenção · ritmo do mês 2",
-  padMorning:(dow,prev,tonight,ds)=> (dow===3||dow===0) && !["E","X"].includes(prev) && tonight!=="E" && tonight!=="X",
+  padMorning:(dow,prev,tonight)=> prev==="C" && tonight!=="E" && tonight!=="X",
   products:["oleo","limpador","celimaxPad","niacinamida","aplbSerum","aplbCreme","pdrn","retinal","numbuzin","anua","zeroPore","exosome","protetor"],
   unused:[],
   special:{17:"Hoje: faça o teste do Exosome Shot numa área pequena da mandíbula. Se não arder forte nem ficar vermelho por horas, está liberado para sábado."},
@@ -379,12 +388,13 @@ const PEOPLE={
   text:"Foco principal: melasma, e manter a pele bonita e firme. Os mesmos produtos, com o Cicaplast B5+ no lugar do hidratante. Para melasma a estratégia é clarear todo dia e irritar o mínimo possível, porque inflamação escurece a mancha.",
   goals:["Clarear o melasma","Firmeza e colágeno","Pele sem irritação","Proteção solar rigorosa"],
   cream:"cicaplast",
-  plan:"RCCRCCC"+"RCCRCEC"+"RCRCOCC"+"RCRCRCE"+"RCRC",
-  after:w=> w%2===0 ? "RCRCRCC" : "RCRCRCE",
-  phase:ds=>["Semana 1 · Adaptação","Semana 2 · Entra a esfoliação suave","Semana 3 · Retinal 3x, se tolerar","Semana 4 · Ritmo completo"][Math.floor(ds/7)] || "Manutenção · clarear e firmar",
+  plan:"RCCRCCC"+"RCCRCEC"+"RCCRCCC"+"RCCRCCE"+"RCCR",
+  after:w=> w%2===0 ? "RCCRCCC" : "RCCRCCE",
+  phase:ds=>["Semana 1 · Adaptação","Semana 2 · Entra a esfoliação suave","Semana 3 · Consolidando","Semana 4 · Ritmo completo"][Math.floor(ds/7)] || "Manutenção · clarear e firmar",
   padMorning:(dow,prev,tonight)=> prev==="C" && tonight!=="E",
   products:["oleo","limpador","celimaxPad","niacinamida","aplbSerum","cicaplast","pdrn","retinal","numbuzin","anua","zeroPore","protetor","exosome","aplbCreme"],
   unused:["exosome","aplbCreme"],
+  retinalNote:"Na Musa o retinal fica em 2x por semana: ele tem micro-espículas, e na pele com melasma irritação demais pode escurecer a mancha.",
   unusedWhy:{exosome:"Não usar: as espículas inflamam, e na pele com melasma isso pode escurecer a mancha.",aplbCreme:"Substituído pelo Cicaplast B5+."},
   special:{},
   tips:[
@@ -446,7 +456,7 @@ function night(p,d){
            step("limpador","Pequena quantidade","Segunda limpeza: tira o resto do óleo.")];
   if(t==="R"){
     if(ds<14) s.push(step(pl.cream,"Camada fina (sanduíche)","Nas duas primeiras semanas, uma camada fina de creme antes do retinal reduz a irritação."));
-    s.push(step("retinal","1 grão de ervilha","Rosto 100% SECO (espere 5–10 min). Evite cantos do nariz, boca e olhos."));
+    s.push(step("retinal","Pouca quantidade (pontinhos espalhados)","Rosto 100% SECO (espere 5–10 min). Evite cantos do nariz, boca e olhos. Lave as mãos depois."));
     s.push(step("numbuzin","1 grão de arroz (2 olhos)","Batidinhas no osso orbital."));
     s.push(step("pdrn","Camada generosa","Sela e hidrata por cima do retinal."));
     if(ds>=7) s.push(step("anua","Pescoço e colo","Deslize a ponta de gua sha de baixo para cima."));
@@ -465,6 +475,7 @@ function night(p,d){
   const notes=[];
   if(c==="O") notes.push({t:"Retinal opcional hoje: só faça se a pele estiver sem descamação e sem ardência. Senão, faça a rotina de Recuperação (sérum + creme PDRN).",a:true});
   if(pl.special[ds]) notes.push({t:pl.special[ds]});
+  if(t==="R" && pl.retinalNote && ds<7) notes.push({t:pl.retinalNote});
   return {steps:s,notes,type:t,opt:c==="O"};
 }
 
@@ -477,8 +488,15 @@ let calM=new Date(sel.getFullYear(),sel.getMonth(),1);
 
 function img(id,cls){
   const pr=P[id];
+  const ph=`<div class="${cls} ph" style="background:linear-gradient(135deg,${pr.color||'#b4527a'},${pr.color||'#b4527a'}cc)">${pr.ph||pr.short}</div>`;
+  if(pr.web) return `<img class="${cls} webimg" src="${pr.web}" alt="${pr.brand} ${pr.name}" loading="lazy" referrerpolicy="no-referrer" onerror="imgFail(this,'${id}','${cls}')">`;
   if(pr.img) return `<img class="${cls}" src="${pr.img}" alt="${pr.brand} ${pr.name}" loading="lazy">`;
-  return `<div class="${cls} ph" style="background:linear-gradient(135deg,${pr.color},${pr.color}cc)">${pr.ph}</div>`;
+  return ph;
+}
+function imgFail(el,id,cls){
+  const pr=P[id]; el.onerror=null;
+  if(pr.img && !el.dataset.tried){el.dataset.tried=1;el.classList.remove("webimg");el.src=pr.img;el.onerror=()=>{el.outerHTML=""};return}
+  el.outerHTML=`<div class="${cls} ph" style="background:linear-gradient(135deg,${pr.color||'#b4527a'},${pr.color||'#b4527a'}cc)">${pr.ph||pr.short}</div>`;
 }
 
 function renderSteps(el,list,slot){
@@ -555,7 +573,7 @@ function renderStatic(){
   document.getElementById("goals").innerHTML=pl.goals.map(g=>`<span class="goal">${g}</span>`).join("");
   const used=person==="musa"?["R","C","E"]:["R","C","E","X"];
   const typeProds={R:["retinal","numbuzin","pdrn","anua"],C:["aplbSerum","pdrn"],E:["zeroPore","aplbSerum","pdrn"],X:["exosome","pdrn"]};
-  const freq=person==="musa"?{R:"2x/sem → 3x/sem",C:"nas outras noites",E:"a cada 2 semanas"}:{R:"2x/sem → 3x/sem",C:"nas outras noites",E:"1x/sem",X:"1x a cada 2 sem"};
+  const freq=person==="musa"?{R:"2x por semana",C:"nas outras noites",E:"a cada 2 semanas"}:{R:"2x/sem → 3x/sem",C:"nas outras noites",E:"1x/sem",X:"1x a cada 2 sem"};
   document.getElementById("types").innerHTML=used.map(t=>`<div class="card type"><span class="pill t-${t}"><i></i>${TYPES[t].name}</span>
     <h4>${freq[t]}</h4><p>${TYPES[t].desc}</p>
     <div class="tthumbs">${typeProds[t].map(id=>img(id,"thumb")).join("")}</div></div>`).join("");
@@ -567,6 +585,10 @@ function renderStatic(){
       <div class="tags">${un?'<span class="tag no">fora do plano</span>':`<span class="tag">${pr.short}</span>`}</div>
       <div class="use">${when}</div></div></div>`;
   }).join("");
+  const WL={am:"☀️ Manhã",pm:"🌙 Só noite",ampm:"☀️🌙 Os dois"};
+  const order={pm:0,am:1,ampm:2};
+  document.getElementById("whenList").innerHTML=pl.products.filter(id=>!pl.unused.includes(id)).sort((a,b)=>order[P[a].when]-order[P[b].when]).map(id=>{const pr=P[id];
+    return `<div class="card wrow" data-prod="${id}" style="cursor:pointer">${img(id,"thumb")}<div><h4>${pr.short} <span style="font-weight:400;color:var(--muted);font-size:12px">· ${pr.brand}</span></h4><p>${pr.whenTxt}</p></div><span class="wbadge w-${pr.when}">${WL[pr.when]}</span></div>`}).join("");
   document.getElementById("tips").innerHTML=pl.tips.map(([e,t,x])=>`<div class="card tip"><div class="em">${e}</div><h4>${t}</h4><p>${x}</p></div>`).join("");
   document.getElementById("pauseBox").innerHTML=`<ul style="margin:0;padding-left:18px">
    <li><b>Descamação leve e pele repuxando nas primeiras 2–3 semanas</b> é normal (retinização). Reforce o creme PDRN e use o sanduíche.</li>
@@ -580,7 +602,7 @@ function usage(id){
   const m=person==="musa";
   return {
    oleo:"Toda noite, 1º passo",limpador:"Toda noite após o óleo, e de manhã se quiser",
-   celimaxPad:m?"Manhãs depois de noite de recuperação":"Manhãs de quarta e domingo",
+   celimaxPad:"Manhãs depois de noite de recuperação",
    niacinamida:m?"Toda manhã (e opcional nas noites de recuperação)":"Manhãs sem o pad Celimax",
    aplbSerum:"Toda manhã e nas noites sem retinal",aplbCreme:"Toda manhã, e sanduíche nas 2 primeiras semanas",
    cicaplast:"Toda manhã (fina), e sanduíche nas 2 primeiras semanas",pdrn:"Toda noite, último passo",
@@ -596,7 +618,7 @@ function openProd(id){
    <div class="sb"><div class="brandn" style="font-size:12px;letter-spacing:1.2px;text-transform:uppercase;color:var(--muted)">${pr.brand}</div>
    <h3>${pr.name}</h3>
    ${un?`<div class="note alert">${pl.unusedWhy[id]}</div>`:`<span class="tag">${usage(id)}</span>`}
-   <dl><dt>O que é</dt><dd>${pr.what}</dd><dt>Para que serve</dt><dd>${pr.why}</dd><dt>Como usar</dt><dd>${pr.how}</dd><dt>Cuidados</dt><dd>${pr.care}</dd></dl></div>`;
+   <dl><dt>Manhã ou noite</dt><dd>${pr.whenTxt}</dd><dt>O que é</dt><dd>${pr.what}</dd><dt>Para que serve</dt><dd>${pr.why}</dd><dt>Como usar</dt><dd>${pr.how}</dd><dt>Cuidados</dt><dd>${pr.care}</dd></dl></div>`;
   document.getElementById("modal").classList.add("open");
 }
 
@@ -621,6 +643,7 @@ document.querySelector(".routines").addEventListener("click",e=>{
   updateRing(); renderCal();
 });
 document.getElementById("prods").onclick=e=>{const c=e.target.closest("[data-prod]");if(c)openProd(c.dataset.prod)};
+document.getElementById("whenList").onclick=e=>{const c=e.target.closest("[data-prod]");if(c)openProd(c.dataset.prod)};
 document.getElementById("modal").onclick=e=>{if(e.target.id==="modal"||e.target.closest(".close"))e.currentTarget.classList.remove("open")};
 document.addEventListener("keydown",e=>{if(e.key==="Escape")document.getElementById("modal").classList.remove("open")});
 
