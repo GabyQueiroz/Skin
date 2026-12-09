@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Skincare da Mari</title>
+<meta name="theme-color" content="#f5eef3">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+
+:root{
+  --bg:#f7f1ec; --card:#fffdfb; --ink:#2b2230; --muted:#7a6d78; --line:#ecdfd6;
+  --accent:#b4527a; --accent-soft:#f6dfe8;
+  --R:#7b5ea7; --Rs:#ece5f6; --C:#5f8f72; --Cs:#e3f0e7; --E:#c98a2b; --Es:#fbefd9; --X:#3f6fb5; --Xs:#e1eaf7;
+  --radius:20px; --shadow:0 6px 24px rgba(80,40,60,.08);
+}
+body.musa{ --accent:#8a5a2b; --accent-soft:#f3e6d6; --bg:#f6f1ea; }
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;transition:background .3s}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:600;line-height:1.15;margin:0}
+.wrap{max-width:1040px;margin:0 auto;padding:0 18px}
+header.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0}
+.brand{font-family:Fraunces,serif;font-size:20px;font-weight:700;letter-spacing:.2px}
+.brand span{color:var(--accent)}
+.tabs{display:flex;background:#fff;border:1px solid var(--line);border-radius:999px;padding:4px}
+.tabs button{border:0;background:none;padding:8px 16px;border-radius:999px;font:600 14px Inter;color:var(--muted);cursor:pointer;transition:.2s}
+.tabs button.on{background:var(--accent);color:#fff;box-shadow:0 2px 8px rgba(0,0,0,.12)}
+nav.sec{display:flex;gap:6px;overflow-x:auto;padding:0 0 10px;scrollbar-width:none}
+nav.sec a{flex:none;text-decoration:none;color:var(--muted);font-size:13px;font-weight:500;padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:#fff}
+nav.sec a:hover{color:var(--accent);border-color:var(--accent)}
+
+.hero{padding:28px 0 8px}
+.hero h1{font-size:clamp(28px,6vw,44px)}
+.hero p{color:var(--muted);max-width:640px;margin:8px 0 0}
+.goals{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.goal{background:var(--accent-soft);color:var(--accent);font-size:13px;font-weight:600;padding:6px 12px;border-radius:999px}
+
+section{padding:26px 0;scroll-margin-top:100px}
+.sh{display:flex;align-items:end;justify-content:space-between;gap:12px;margin-bottom:14px;flex-wrap:wrap}
+.sh h2{font-size:26px}
+.sh small{color:var(--muted)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
+
+/* Today */
+.daynav{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.daynav button{border:1px solid var(--line);background:#fff;border-radius:12px;padding:8px 12px;font:600 14px Inter;cursor:pointer;color:var(--ink)}
+.daynav button:hover{border-color:var(--accent)}
+.daynav .today-btn{background:var(--accent);color:#fff;border-color:var(--accent)}
+.mode{display:flex;background:#fff;border:1px solid var(--line);border-radius:12px;padding:3px}
+.mode button{border:0;background:none;padding:6px 12px;border-radius:9px;font:600 13px Inter;color:var(--muted);cursor:pointer}
+.mode button.on{background:var(--ink);color:#fff}
+.dayhead{padding:20px;display:grid;grid-template-columns:auto 1fr auto;gap:16px;align-items:center}
+.datebox{width:72px;height:72px;border-radius:18px;background:var(--accent-soft);color:var(--accent);display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:600}
+.datebox b{font-family:Fraunces,serif;font-size:30px;line-height:1}
+.datebox span{font-size:11px;text-transform:uppercase;letter-spacing:1px}
+.dayhead h3{font-size:22px}
+.dayhead .phase{color:var(--muted);font-size:13px;margin-top:2px}
+.pill{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;padding:6px 12px;border-radius:999px}
+.pill i{width:8px;height:8px;border-radius:50%;display:inline-block}
+.t-R{background:var(--Rs);color:var(--R)} .t-R i{background:var(--R)}
+.t-C{background:var(--Cs);color:var(--C)} .t-C i{background:var(--C)}
+.t-E{background:var(--Es);color:var(--E)} .t-E i{background:var(--E)}
+.t-X{background:var(--Xs);color:var(--X)} .t-X i{background:var(--X)}
+.ring{width:56px;height:56px;position:relative}
+.ring svg{transform:rotate(-90deg)}
+.ring b{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:12px}
+.notes{padding:0 20px 4px}
+.note{background:#fff7e6;border:1px solid #f2deb0;color:#7a5512;border-radius:14px;padding:10px 14px;font-size:14px;margin-bottom:10px}
+.note.alert{background:#fdecef;border-color:#f3c7d1;color:#8a2b45}
+.routines{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
+.routine{padding:18px}
+.routine h3{font-size:20px;display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.routine h3 .ico{width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:18px}
+.am .ico{background:#fff1d6} .pm .ico{background:#e7e2f5}
+ol.steps{list-style:none;margin:0;padding:0;counter-reset:s}
+ol.steps li{counter-increment:s;display:grid;grid-template-columns:28px 52px 1fr;gap:12px;align-items:start;padding:12px 0;border-top:1px dashed var(--line);cursor:pointer}
+ol.steps li:first-child{border-top:0}
+ol.steps li::before{content:counter(s);width:26px;height:26px;border-radius:50%;border:1.5px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:600;color:var(--muted);margin-top:12px;transition:.2s}
+ol.steps li.done::before{content:"✓";background:var(--C);border-color:var(--C);color:#fff}
+ol.steps li.done .sname{text-decoration:line-through;color:var(--muted)}
+.thumb{width:52px;height:52px;border-radius:14px;object-fit:cover;background:#eee;display:block}
+.webimg{object-fit:contain!important;background:#fff!important;border:1px solid var(--line)}
+.thumb.webimg{padding:3px}.prod .pimg.webimg{padding:14px;border:0;border-bottom:1px solid var(--line)}.sheet .simg.webimg{padding:18px;aspect-ratio:16/10}
+.wt{display:grid;gap:10px}.wrow{display:grid;grid-template-columns:44px 1fr auto;gap:12px;align-items:center;padding:12px 14px}.wrow h4{margin:0;font-size:15px}.wrow p{margin:2px 0 0;font-size:13px;color:var(--muted)}
+.wbadge{font-size:12px;font-weight:700;padding:5px 10px;border-radius:999px;white-space:nowrap}.w-am{background:#fff1d6;color:#9a6a00}.w-pm{background:#e7e2f5;color:#5b4590}.w-ampm{background:#e3f0e7;color:#3d6b4f}
+.ph{display:flex;align-items:center;justify-content:center;color:#fff;font:700 13px Fraunces,serif;text-align:center;line-height:1.05;padding:4px}
+.sname{font-weight:600}
+.samt{font-size:13px;color:var(--accent);font-weight:500}
+.sdet{font-size:13.5px;color:var(--muted);margin-top:4px}
+.sdet b{color:var(--ink);font-weight:600}
+body.quick .sdet{display:none}
+.wait{font-size:12px;color:var(--muted);background:var(--bg);border-radius:8px;padding:2px 8px;display:inline-block;margin-top:4px}
+
+/* Calendar */
+.cal{padding:18px}
+.calhead{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.calhead h3{font-size:20px;text-transform:capitalize}
+.calhead button{border:1px solid var(--line);background:#fff;border-radius:10px;width:36px;height:36px;cursor:pointer;font-size:16px}
+.grid7{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.dow{font-size:11px;text-transform:uppercase;letter-spacing:1px;color:var(--muted);text-align:center;padding-bottom:4px}
+.dcell{aspect-ratio:1/1;border-radius:14px;border:1px solid transparent;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;cursor:pointer;font-weight:600;font-size:14px;transition:.15s;position:relative}
+.dcell:hover{transform:translateY(-1px)}
+.dcell.empty{cursor:default}
+.dcell.off{color:#c9bcc4;cursor:default}
+.dcell .lab{font-size:10px;font-weight:700;letter-spacing:.5px}
+.dcell.sel{outline:2.5px solid var(--ink);outline-offset:1px}
+.dcell.today::after{content:"";position:absolute;top:6px;right:6px;width:6px;height:6px;border-radius:50%;background:var(--accent)}
+.dcell.allDone{box-shadow:inset 0 0 0 2px var(--C)}
+.legend{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+
+/* Night types explainer */
+.types{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.type{padding:16px}
+.type h4{margin:8px 0 4px;font-size:16px}
+.type p{margin:0;font-size:13.5px;color:var(--muted)}
+.tthumbs{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.tthumbs .thumb{width:40px;height:40px;border-radius:10px}
+.types{min-width:0}.type{min-width:0}
+
+/* Products */
+.prods{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
+.prod{overflow:hidden;display:flex;flex-direction:column;cursor:pointer;transition:.2s}
+.prod:hover{transform:translateY(-2px)}
+.prod .pimg{aspect-ratio:1/1;width:100%;object-fit:cover;display:block}
+.prod .pimg.ph{font-size:26px;display:flex}
+.prod .pb{padding:14px 16px 16px}
+.prod .brandn{font-size:11px;text-transform:uppercase;letter-spacing:1.2px;color:var(--muted)}
+.prod h4{font-family:Fraunces,serif;font-size:17px;margin:2px 0 6px;font-weight:600}
+.tags{display:flex;flex-wrap:wrap;gap:4px}
+.tag{font-size:11px;font-weight:600;padding:3px 8px;border-radius:999px;background:var(--accent-soft);color:var(--accent)}
+.tag.no{background:#f1e9ec;color:#9b8a92}
+.prod .use{font-size:13px;color:var(--muted);margin-top:8px}
+.prod.unused{opacity:.55}
+
+/* Modal */
+.modal{position:fixed;inset:0;background:rgba(30,20,30,.45);display:none;align-items:flex-end;justify-content:center;z-index:50;padding:0}
+.modal.open{display:flex}
+.sheet{background:var(--card);width:100%;max-width:620px;max-height:92vh;overflow:auto;border-radius:24px 24px 0 0;animation:up .25s ease}
+@keyframes up{from{transform:translateY(40px);opacity:0}}
+@media(min-width:700px){.modal{align-items:center}.sheet{border-radius:24px}}
+.sheet .simg{width:100%;aspect-ratio:16/10;object-fit:cover;display:block}
+.sheet .simg.ph{font-size:40px;display:flex}
+.sheet .sb{padding:20px 22px 26px}
+.sheet h3{font-size:24px;margin:4px 0 10px}
+.sheet dl{margin:0}
+.sheet dt{font-weight:600;font-size:13px;text-transform:uppercase;letter-spacing:1px;color:var(--accent);margin-top:14px}
+.sheet dd{margin:4px 0 0}
+.close{position:sticky;top:10px;float:right;margin:10px 10px 0 0;border:0;background:#fff;width:36px;height:36px;border-radius:50%;box-shadow:var(--shadow);font-size:18px;cursor:pointer;z-index:2}
+
+/* Tips */
+.tips{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px}
+.tip{padding:18px}
+.tip .em{font-size:24px}
+.tip h4{font-family:Fraunces,serif;font-size:17px;margin:6px 0 4px;font-weight:600}
+.tip p{margin:0;font-size:14px;color:var(--muted)}
+.pause{padding:20px}
+.pause li{margin:6px 0}
+footer{padding:30px 0 50px;color:var(--muted);font-size:13px;text-align:center}
+
+@media(max-width:760px){
+  .routines{grid-template-columns:1fr}
+  .types{grid-template-columns:1fr 1fr}
+  .hm{display:none}
+  .dayhead{padding:16px;gap:12px}
+  .datebox{width:60px;height:60px}
+  .datebox b{font-size:25px}
+  .dayhead h3{font-size:19px}
+  .prods{grid-template-columns:1fr 1fr;gap:10px}
+  .prod .pb{padding:10px 12px 12px}
+  .prod h4{font-size:15px}
+  .dcell{border-radius:10px;font-size:13px}
+  .dcell .lab{font-size:9px}
+}
+
+:root{ --accent:#8e3b6e; --accent-soft:#f3dfeb; --bg:#f5eef3;
+  --A:#2f7f8f; --As:#dcf0f3; }
+.t-A{background:var(--As);color:var(--A)} .t-A i{background:var(--A)}
+.brandlink{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--muted);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:3px 9px 3px 4px;background:#fff;margin-top:8px}
+.brandlink img{width:16px;height:16px;border-radius:4px}
+.brandlink:hover{color:var(--accent);border-color:var(--accent)}
+.howto{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin-top:14px}
+.howto h4{margin:0 0 6px;font-family:Fraunces,serif;font-size:17px}
+.howto ol{margin:6px 0 0;padding-left:20px}.howto li{margin:4px 0}
+.legendbox{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+.sheet .brandlink{margin-top:4px}
+.chip{display:inline-block;font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px;background:#fff1d6;color:#9a6a00;margin-left:6px}
+.chip.pm{background:#e7e2f5;color:#5b4590}.chip.both{background:#e3f0e7;color:#3d6b4f}
+.dev{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;margin-top:12px}
+.dev .card{padding:14px 16px}.dev b{font-family:Fraunces,serif;font-size:16px}
+.dev p{margin:4px 0 0;font-size:13.5px;color:var(--muted)}
+</style>
+</head>
+<body class="detailed">
+
+<header class="top">
+  <div class="wrap">
+    <div class="topbar">
+      <div class="brand">skincare <span>da Mari</span></div>
+      <div class="mode">
+        <button data-m="quick">Guia rápido</button>
+        <button data-m="detailed" class="on">Detalhado</button>
+      </div>
+    </div>
+    <nav class="sec">
+      <a href="#hoje">Hoje</a><a href="#calendario">Calendário</a><a href="#noites">Tipos de noite</a><a href="#aparelho">Booster Pro</a><a href="#horario">Manhã ou noite?</a><a href="#produtos">Produtos</a><a href="#dicas">Dicas</a><a href="#pausar">Quando pausar</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="hero">
+    <h1>Skincare da Mari</h1>
+    <p>Foco em <b>firmeza</b>, <b>rugas</b> e <b>área dos olhos</b> (olheiras, bolsas e linhas). O plano começou na quarta, 09/12. A cada dia este site mostra exatamente o que passar, em que ordem e por quê.</p>
+    <div class="goals"><span class="goal">Firmeza e colágeno</span><span class="goal">Linhas e rugas</span><span class="goal">Olheiras e bolsas</span><span class="goal">Pele sem irritação</span></div>
+    <div class="howto">
+      <h4>Como usar este site</h4>
+      <ol>
+        <li>Em <b>Hoje</b>, veja a rotina da manhã e da noite, já na ordem certa.</li>
+        <li>Toque em um passo para marcar como feito. Toque em "Ver produto" para entender o porquê.</li>
+        <li>Use as setas ou o <b>Calendário</b> para ver outros dias.</li>
+        <li>No topo, escolha <b>Guia rápido</b> (só o essencial) ou <b>Detalhado</b> (com explicações).</li>
+      </ol>
+    </div>
+  </div>
+
+  <section id="hoje">
+    <div class="sh">
+      <div class="daynav">
+        <button id="prev" aria-label="Dia anterior">←</button>
+        <button id="goToday" class="today-btn">Hoje</button>
+        <button id="next" aria-label="Próximo dia">→</button>
+      </div>
+    </div>
+    <div class="card">
+      <div class="dayhead">
+        <div class="datebox"><b id="dNum"></b><span id="dMon"></span></div>
+        <div>
+          <h3 id="dTitle"></h3>
+          <div class="phase" id="dPhase"></div>
+          <div style="margin-top:8px" id="dPill"></div>
+        </div>
+        <div class="ring" title="Passos concluídos">
+          <svg width="56" height="56"><circle cx="28" cy="28" r="24" fill="none" stroke="var(--line)" stroke-width="5"/><circle id="ringC" cx="28" cy="28" r="24" fill="none" stroke="var(--C)" stroke-width="5" stroke-linecap="round" stroke-dasharray="150.8" stroke-dashoffset="150.8" style="transition:.4s"/></svg>
+          <b id="ringT">0%</b>
+        </div>
+      </div>
+      <div class="notes" id="dNotes"></div>
+    </div>
+    <div class="routines">
+      <div class="card routine am"><h3><span class="ico">☀️</span>Manhã</h3><ol class="steps" id="amSteps"></ol></div>
+      <div class="card routine pm"><h3><span class="ico">🌙</span>Noite</h3><ol class="steps" id="pmSteps"></ol></div>
+    </div>
+    <p style="font-size:13px;color:var(--muted);margin-top:10px">Toque em um passo para marcar como feito. Fica salvo neste aparelho.</p>
+  </section>
+
+  <section id="calendario">
+    <div class="sh"><h2>Calendário</h2><small>Toque num dia para ver a rotina dele</small></div>
+    <div class="card cal">
+      <div class="calhead">
+        <button id="mPrev" aria-label="Mês anterior">‹</button>
+        <h3 id="mTitle"></h3>
+        <button id="mNext" aria-label="Próximo mês">›</button>
+      </div>
+      <div class="grid7" id="calGrid"></div>
+      <div class="legend" id="legend"></div>
+    </div>
+  </section>
+
+  <section id="noites">
+    <div class="sh"><h2>Os tipos de noite</h2><small>Uma noite, um tratamento forte</small></div>
+    <div class="types" id="types"></div>
+  </section>
+
+  <section id="aparelho">
+    <div class="sh"><h2>Booster Pro: como usar</h2><small>Ordem dos modos: Air Shot → Booster → MC → Derma Shot</small></div>
+    <div class="dev" id="devModes"></div>
+  </section>
+
+  <section id="horario">
+    <div class="sh"><h2>Manhã ou noite?</h2><small>Para não manchar nem irritar</small></div>
+    <div class="wt" id="whenList"></div>
+  </section>
+
+  <section id="produtos">
+    <div class="sh"><h2>Produtos</h2><small>Toque para ver para que serve e como usar</small></div>
+    <div class="prods" id="prods"></div>
+  </section>
+
+  <section id="dicas">
+    <div class="sh"><h2>Dicas</h2></div>
+    <div class="tips" id="tips"></div>
+  </section>
+
+  <section id="pausar">
+    <div class="sh"><h2>Quando pausar</h2></div>
+    <div class="card pause">
+      <ul style="margin:0;padding-left:18px">
+        <li><b>Descamação leve e pele repuxando nas primeiras 2–3 semanas</b> é normal com retinal. Use o Cicaplast por cima nas áreas secas.</li>
+        <li><b>Ardência que não passa, vermelhidão forte ou pele "esticada e brilhante":</b> pare o retinal, o Zero Pore e o Air Shot por 3–5 noites. Use só limpeza, sérum PDRN, creme e Cicaplast. Depois volte com o retinal 1x por semana.</li>
+        <li><b>Se o gel de limpeza Neutrogena arder nas noites de retinal</b>, massageie só 20–30 segundos e enxágue bem.</li>
+        <li><b>Booster Pro:</b> não use sobre pele irritada, machucada ou com espinha inflamada. Na noite de retinal ele fica de fora.</li>
+        <li>Gravidez, tentante ou amamentação: suspenda os dois retinais (creme e booster) e pergunte ao médico sobre o aparelho.</li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap">Orientação geral de cuidados cosméticos baseada nas recomendações das marcas; não substitui dermatologista.</footer>
+
+<div class="modal" id="modal"><div class="sheet" id="sheet"></div></div>
+
+<script>
+const FAV=d=>`https://www.google.com/s2/favicons?domain=${d}&sz=64`;
+const P={
+ neutrogena:{brand:"Neutrogena",name:"Purified Skin Gel de Limpeza (ácido glicólico)",img:"neutrogena.jpg",
+  web:"https://images.ctfassets.net/3zfcttr0ztpr/3s0pTYQJFJOhejUusApqfD/cef1a7ff8dc4312e0c6a90ebcd168756/gel_de_limpeza_purified_skin_150g_menor-pt-br?w=700",
+  site:"https://www.neutrogena.com.br/cuidado-facial/limpeza-facial/gel-de-limpeza-neutrogena-purified-skin",dom:"neutrogena.com.br",
+  short:"Gel de limpeza",when:"ampm",whenTxt:"Manhã e noite. A marca indica uso diário. Tem ácido glicólico, mas como é enxaguado, a ação é suave.",
+  what:"Gel de limpeza profunda com ácido glicólico, para pele mista a oleosa.",
+  why:"Tira oleosidade, protetor e impurezas, e o ácido glicólico ajuda na renovação da pele.",
+  how:"Aplique no rosto úmido, massageie em movimentos circulares até fazer espuma e enxágue bem.",
+  care:"Nas noites de retinal, massageie rapidinho (20–30 s). À noite, lave duas vezes se tiver usado maquiagem ou muito protetor."},
+ patches:{brand:"COSRX",name:"The Peptide Collagen Hydrogel Eye Patch",img:"patches.jpg",
+  web:"https://cdn.shopify.com/s/files/1/0513/3775/6828/files/Hydrogel_Eye_patch_800x1067_c02f7788-3288-4bd7-bbdb-232b9f4de72c.webp?width=700",
+  site:"https://www.cosrx.com/products/the-peptide-collagen-hydrogel-eye-patch",dom:"cosrx.com",
+  short:"Patch de olhos",when:"ampm",whenTxt:"Qualquer horário. No plano entra de manhã, quando o inchaço está maior.",
+  what:"Máscara ocular em hidrogel com 4 peptídeos, colágeno, cafeína, niacinamida, adenosina e vitamina B12.",
+  why:"Cafeína e adenosina desincham; niacinamida e B12 clareiam olheiras; peptídeos e colágeno ajudam na firmeza e nas linhas.",
+  how:"Na pele limpa, coloque um par sob os olhos (parte arredondada perto do nariz). Deixe 15–20 minutos, retire e dê batidinhas no que sobrar. Pode usar também no pé de galinha ou entre as sobrancelhas.",
+  care:"Use a pinça que vem no pote para não contaminar. Guardar na geladeira deixa o efeito mais refrescante."},
+ ghk:{brand:"Zencial",name:"Sérum GHK-Cu (peptídeo de cobre + colágeno + ácido hialurônico)",img:"ghk.jpg",
+  web:"https://cdn.shopify.com/s/files/1/0673/0950/2681/files/Serum_GHK-Cu_em_Espiral_Azul.png?width=700",
+  site:"https://zencial.com.br/products/ghkcu",dom:"zencial.com.br",
+  short:"Sérum GHK-Cu",when:"ampm",whenTxt:"Pode manhã ou noite. No plano fica de manhã, para não cruzar com retinal e ácidos à noite.",
+  what:"Sérum com GHK-Cu (tripeptídeo de cobre), ácido hialurônico e colágeno.",
+  why:"O peptídeo de cobre é um dos ativos de firmeza: estimula colágeno e elastina com uso contínuo, e o hialurônico hidrata na hora.",
+  how:"2 a 3 gotas na pele limpa e seca, como primeira camada. Espalhe até absorver e siga com creme e protetor.",
+  care:"Não misture na mesma aplicação com retinal, ácidos ou vitamina C pura."},
+ rollon:{brand:"Kokeshi",name:"Sérum Roll-on Adeus Olheiras",img:"rollon.jpg",
+  web:"https://cdn.shopify.com/s/files/1/0612/3759/2271/files/1_dec5ad5f-618d-4f13-8c08-15f16ed5063e.png?width=700",
+  site:"https://www.kokeshi.com.br/products/serum-roll-on-adeus-olheiras-10ml",dom:"kokeshi.com.br",
+  short:"Roll-on de olheiras",when:"ampm",whenTxt:"Dia e noite. A marca diz que pode reaplicar ao longo do dia.",
+  what:"Sérum para a área dos olhos com aplicador roll-on de metal.",
+  why:"O metal gelado e o movimento drenam o inchaço, e o sérum ajuda a clarear olheiras.",
+  how:"Agite, passe com o roll-on em movimentos do canto interno para o externo, deixe absorver.",
+  care:"Guarde em local fresco (na geladeira fica ainda melhor para inchaço)."},
+ gota:{brand:"Kokeshi",name:"Creme Gel Gota de Colágeno (óleo de copaíba)",img:"gota.jpg",
+  web:"https://cdn.shopify.com/s/files/1/0612/3759/2271/files/creme_gel_gota_de_colageno_044925c1-b9b6-4a12-b46e-68b8aa321de8.png?width=700",
+  site:"https://www.kokeshi.com.br/products/creme-gel-facial-gota-de-colageno-kokeshi",dom:"kokeshi.com.br",
+  short:"Creme gel de colágeno",when:"ampm",whenTxt:"A marca indica manhã e noite, em rosto, pescoço e colo. No plano é o hidratante do dia.",
+  what:"Creme gel com colágeno, óleo de girassol ozonizado e óleo de copaíba.",
+  why:"Hidrata sem pesar, ajuda na elasticidade e firmeza, e vai bem por baixo do protetor.",
+  how:"No rosto, pescoço e colo, massageando com movimentos de baixo para cima.",
+  care:"Use também no pescoço e colo: são áreas que mostram a flacidez cedo."},
+ natura:{brand:"Natura",name:"Natura Solar Facial Mista a Oleosa FPS 70",img:"natura.jpg",
+  web:"https://production.na01.natura.com/dw/image/v2/BFKR_PRD/on/demandware.static/-/Sites-natura-br-storefront-catalog/default/dw5a62d176/produto-joia/background/desktop/186435.jpg?sw=700",
+  site:"https://www.natura.com.br/p/protetor-solar-facial-pele-mista-a-oleosa-fps-70-natura-solar-50-ml/NATBRA-186435",dom:"natura.com.br",
+  short:"Protetor FPS 70",when:"am",whenTxt:"Toda manhã, e reaplicar durante o dia.",
+  what:"Protetor facial FPS 70 / FPUVA 25 para pele mista a oleosa, com efeito matte.",
+  why:"Sol é a principal causa de rugas e flacidez. Sem protetor, retinal e peptídeos perdem o sentido.",
+  how:"Quantidade de 2 dedos cheios para rosto e pescoço, como último passo da manhã. Reaplique a cada 2–3 horas se estiver no sol.",
+  care:"Obrigatório nos dias seguintes ao retinal e ao Zero Pore."},
+ beiermei:{brand:"Beiermei",name:"Correcting & Preventing Multi-Shield Sunscreen FPS 80 PA+++",img:"beiermei.jpg",
+  short:"Protetor tone-up FPS 80",when:"am",whenTxt:"De manhã, como alternativa ao Natura.",
+  what:"Protetor com efeito tone-up (uniformiza e ilumina o tom).",
+  why:"Bom para dias em que você quer um efeito de pele mais uniforme sem maquiagem.",
+  how:"Mesma quantidade de 2 dedos, último passo da manhã. Use OU ele OU o Natura, não os dois.",
+  care:"Não encontrei site oficial da marca com orientações; siga o rótulo e reaplique durante o dia."},
+ dualcream:{brand:"celimax",name:"The Vita-A Retinal Shot Tightening Dual Cream",img:"dualcream.jpg",
+  web:"https://media.ulta.com/i/ulta/2657155?w=700&h=700&fmt=auto",
+  site:"https://www.ulta.com/p/vita-a-retinal-shot-tightening-dual-cream-pimprod2058726",dom:"celimax.co.kr",
+  short:"Creme de retinal",when:"pm",whenTxt:"SÓ À NOITE. Retinoide deixa a pele mais sensível ao sol.",
+  what:"Creme de duas câmaras: uma com retinal 0,05% + Matrixyl 3000 (firmeza) e outra com pantenol e azuleno (calmante), com micro-partículas A-Shot.",
+  why:"É o principal tratamento de rugas e firmeza do plano: o retinal acelera a renovação e estimula colágeno, e o lado calmante reduz a irritação.",
+  how:"Com o rosto seco, um grão de ervilha (as duas cores saem juntas) espalhado no rosto, evitando olhos, cantos do nariz e da boca. É o último passo da noite de retinal.",
+  care:"A marca orienta noite sim, noite não nas 2 primeiras semanas e depois aumentar conforme a pele aguenta. Protetor na manhã seguinte."},
+ retinalbooster:{brand:"celimax",name:"The Vita-A Retinal Shot Tightening Booster 0,1%",img:"retinalbooster.jpg",
+  web:"https://media.ulta.com/i/ulta/2650371?w=700&h=700&fmt=auto",
+  site:"https://www.ulta.com/p/vita-a-retinal-01-shot-booster-treatment-pimprod2056283",dom:"celimax.co.kr",
+  short:"Booster de retinal 0,1%",when:"pm",whenTxt:"Só à noite.",
+  what:"Retinal 0,1% (o dobro do creme) com micro-espículas e Matrixyl 3000.",
+  why:"Mais forte que o creme. Fica guardado para quando a pele já estiver acostumada com o retinal.",
+  how:"A partir do mês 2, se a pele estiver tranquila: troque o creme de retinal pelo booster em 1 das noites de retinal (pouca quantidade, depois um creme).",
+  care:"Nunca use o booster e o creme de retinal na mesma noite."},
+ cicaplast:{brand:"La Roche-Posay",name:"Cicaplast Baume B5+",img:"cicaplast.jpg",
+  web:"https://media.ulta.com/i/ulta/2570171?w=700&h=700&fmt=auto",
+  site:"https://www.laroche-posay.com.br/",dom:"laroche-posay.com.br",
+  short:"Cicaplast",when:"ampm",whenTxt:"Qualquer horário. É reparador, pode usar quantas vezes precisar.",
+  what:"Bálsamo reparador com pantenol 5% e madecassoside.",
+  why:"Protege e repara a barreira: é o 'SOS' do plano e o 'sanduíche' que deixa o retinal mais confortável.",
+  how:"Semanas 1–2: camada fina antes do creme de retinal. Sempre que algo arder ou descascar: um pouco por cima, só na área.",
+  care:"Também ótimo nos cantos da boca e do nariz nas noites de retinal."},
+ zpdrn:{brand:"Zencial",name:"Sérum Facial PDRN + Peptídeos + Exossomos",img:"pdrnz.jpg",
+  web:"https://cdn.shopify.com/s/files/1/0673/0950/2681/files/PDRN-1.webp?width=700",
+  site:"https://zencial.com.br/products/pdrn",dom:"zencial.com.br",
+  short:"Sérum PDRN (Zencial)",when:"ampm",whenTxt:"Manhã ou noite. No plano fica nas noites do Booster Pro.",
+  what:"Sérum com PDRN, peptídeos e exossomos.",
+  why:"Regeneração e reparo: combina muito com o Air Shot e o modo Booster, que ajudam a pele a absorver.",
+  how:"2 a 3 gotas na pele limpa e seca, sem encostar o conta-gotas na pele; espalhe em movimentos circulares.",
+  care:"Se usar de dia, protetor por cima."},
+ mpdrn:{brand:"medicube",name:"PDRN Pink Peptide Serum",img:"pdrnserum.jpg",
+  web:"https://medicube.us/cdn/shop/files/PDRN_01_afffce45-a253-43cc-a113-3bbb60bd4c32.jpg?width=700",
+  site:"https://medicube.us/products/rose-pdrn-pink-peptide-serum",dom:"medicube.us",
+  short:"Sérum PDRN rosa",when:"ampm",whenTxt:"A marca indica manhã e noite. No plano fica nas noites de recuperação.",
+  what:"Sérum rosa com PDRN de salmão e peptídeos; a cor vem da vitamina B12 e não mancha.",
+  why:"Hidrata, dá viço e melhora a elasticidade.",
+  how:"Na pele limpa e seca, rosto e pescoço, com batidinhas para absorver.",
+  care:"Pode usar com o Derma Shot do Booster Pro."},
+ capsule:{brand:"medicube",name:"PDRN Pink Collagen Capsule Cream",img:"capsule.jpg",
+  web:"https://medicube.us/cdn/shop/files/pdrn_4bb18716-9e52-43c7-b477-1699ac1e4c8f.jpg?width=700",
+  site:"https://medicube.us/products/pdrn-pink-collagen-capsule-cream",dom:"medicube.us",
+  short:"Creme PDRN de colágeno",when:"ampm",whenTxt:"A marca indica manhã e noite. No plano é o creme das noites do Booster Pro.",
+  what:"Creme com cápsulas de colágeno/vitaminas e gel com PDRN e niacinamida.",
+  why:"Hidratação e elasticidade; textura ótima para o aparelho deslizar nos modos MC e Derma Shot.",
+  how:"Misture a parte de cápsula com o gel (mais cápsula = mais hidratação; mais gel = mais leve) e aplique em rosto e pescoço, depois do sérum.",
+  care:"Pele oleosa: use mais gel e menos cápsula."},
+ porcelana:{brand:"Kokeshi",name:"Hidratante Facial Pele de Porcelana",img:"porcelana.jpg",
+  web:"https://www.kokeshi.com.br/cdn/shop/files/Hidratante_Facial_Pele_de_Porcelana_aa7cef96-d834-40b9-a495-c89417fc53d7.png?width=700",
+  site:"https://www.kokeshi.com.br/products/hidratante-facial-pele-de-porcelana",dom:"kokeshi.com.br",
+  short:"Creme Pele de Porcelana",when:"pm",whenTxt:"A marca indica uso principal à noite (de dia só com protetor).",
+  what:"Creme renovador com rosa mosqueta, arroz e pantenol.",
+  why:"Hidratante noturno das noites de recuperação, com ação antioxidante e uniformizadora.",
+  how:"À noite, depois da limpeza e do sérum, uma pequena quantidade no rosto até absorver.",
+  care:"Evite a área dos olhos: para ela existe o Olhos de Gueixa."},
+ gueixa:{brand:"Kokeshi",name:"Olhos de Gueixa – hidratante renovador para olhos",img:"gueixa.jpg",
+  web:"https://cdn.shopify.com/s/files/1/0612/3759/2271/files/Hidratante_Renovador_para_Area_dos_Olhos_-_Olhos_de_Gueixa_Kokeshi_683fe10b-d912-421a-b293-4e96578c5e5b.png?width=700",
+  site:"https://www.kokeshi.com.br/products/hidratante-renovador-para-area-dos-olhos-olhos-de-gueixa",dom:"kokeshi.com.br",
+  short:"Olhos de Gueixa",when:"ampm",whenTxt:"A marca indica manhã e noite. No plano é o creme de olhos de toda noite.",
+  what:"Creme para a área dos olhos com chá verde, mel, sálvia, rosa mosqueta, arroz e pantenol.",
+  why:"Hidrata e suaviza linhas, olheiras e inchaço; é o cuidado de olhos sem retinoide, então pode toda noite.",
+  how:"Um grão de arroz na ponta do dedo anelar, do canto interno para o externo, com batidinhas leves, sem esfregar.",
+  care:"Nas noites de retinal, passe o Olhos de Gueixa ANTES do creme de retinal, como uma barreira para a área dos olhos."},
+ zeropore:{brand:"medicube",name:"Zero Pore Pad (AHA + BHA)",img:"zeropore.jpg",
+  web:"https://medicube.us/cdn/shop/files/ZeroPorePads_3_604112a1-5eea-46cd-a60a-c9a0d99c36d8.jpg?width=700",
+  site:"https://medicube.us/products/zero-pore-pad-1",dom:"medicube.us",
+  short:"Zero Pore Pad",when:"pm",whenTxt:"Só à noite. O AHA aumenta a sensibilidade ao sol por até uma semana.",
+  what:"Pads de duas texturas com AHA, BHA, pantenol e alantoína.",
+  why:"Esfoliação química: tira células mortas, limpa poros e deixa a pele mais lisa, o que ajuda o resto a funcionar.",
+  how:"Na pele limpa e seca, passe o lado texturizado no rosto, evitando olhos e boca. Espere secar antes do próximo passo.",
+  care:"Nunca na mesma noite do retinal ou do Air Shot."},
+ ampoule:{brand:"SKIN1004",name:"Madagascar Centella Poremizing Fresh Ampoule",img:"ampoule.jpg",
+  web:"https://cdn.shopify.com/s/files/1/0590/4538/0253/files/skin1004-ampoule-serum-poremizing-fresh-ampoule-1265119100.png?width=700",
+  site:"https://skin1004.com/products/poremizing-fresh-ampoule",dom:"skin1004.com",
+  short:"Ampola de centella",when:"ampm",whenTxt:"Manhã e noite. Calmante, sem risco de manchar.",
+  what:"Ampola com centella, sal rosa e 9 peptídeos para poros.",
+  why:"Acalma a pele depois da esfoliação e ajuda na aparência dos poros.",
+  how:"Algumas gotas na pele limpa, espalhe e dê batidinhas.",
+  care:"Pode ser usada também de manhã em dias quentes, no lugar do GHK-Cu."},
+ gelcream:{brand:"SKIN1004",name:"Madagascar Centella Poremizing Light Gel Cream",img:"gelcream.jpg",
+  web:"https://cdn.shopify.com/s/files/1/0590/4538/0253/files/skin1004-75ml-poremizing-light-gel-cream-1246455497.png?width=700",
+  site:"https://skin1004.com/products/poremizing-light-gel-cream",dom:"skin1004.com",
+  short:"Gel creme de centella",when:"ampm",whenTxt:"Manhã e noite. Leve e refrescante.",
+  what:"Gel creme leve com centella, sal rosa, aloe, niacinamida e adenosina.",
+  why:"Hidrata e refresca sem pesar; ideal depois da esfoliação e em dias quentes.",
+  how:"Quantidade adequada no rosto, espalhe com as palmas e dê batidinhas.",
+  care:"Pode substituir o creme gel de colágeno de manhã quando estiver muito calor."},
+ booster:{brand:"medicube",name:"AGE-R Booster Pro (aparelho)",img:"booster.jpg",
+  web:"https://medicube.us/cdn/shop/files/250820_BoosterPro01_1.jpg?width=700",
+  site:"https://medicube.us/products/age-r-booster-pro",dom:"medicube.us",
+  short:"Booster Pro",when:"pm",whenTxt:"Air Shot 2–3x por semana; os outros modos podem ser diários. No plano: noites do aparelho.",
+  what:"Aparelho com 4 modos: Air Shot (micro-canais), Booster (absorção), MC (microcorrente) e Derma Shot (EMS, músculos).",
+  why:"Ajuda os séruns a penetrar e trabalha firmeza e contorno do rosto, o principal objetivo da Mari.",
+  how:"Ordem: Air Shot na pele seca (5 min) → sérum + modo Booster → creme + MC → Derma Shot. Veja a seção Booster Pro.",
+  care:"Não usar em noite de retinal ou de Zero Pore, nem sobre pele irritada."}
+};
+
+const START=new Date(2026,11,9);   // qua 09/12/2026
+const WEEK0=new Date(2026,11,7);   // seg da 1ª semana
+const TYPES={
+ R:{name:"Retinal",short:"RET",desc:"Creme de retinal: o tratamento principal de rugas e firmeza."},
+ A:{name:"Booster Pro",short:"APAR",desc:"Aparelho com Air Shot + sérum PDRN + creme PDRN, com Booster, MC e Derma Shot."},
+ C:{name:"Recuperação",short:"REC",desc:"Sérum PDRN + creme Pele de Porcelana. Pele descansando e se reparando."},
+ E:{name:"Esfoliação (Zero Pore)",short:"ZERO",desc:"Zero Pore Pad + ampola e gel creme de centella. A cada 2 semanas."}
+};
+const dayMs=864e5;
+const strip=d=>new Date(d.getFullYear(),d.getMonth(),d.getDate());
+const key=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
+const weekOf=d=>Math.floor((strip(d)-WEEK0)/dayMs/7);
+
+function code(d){
+  if(strip(d)<START) return null;
+  const w=weekOf(d), dow=(d.getDay()+6)%7; // 0=seg
+  if(w<2) return "RACRCAC"[dow];                 // semanas 1–2: retinal 2x, aparelho 2x
+  const t=(w%2===0) ? "RARCRCE" : "RARCRAC";     // a partir da 3ª: retinal 3x; Zero Pore domingo a cada 2 semanas
+  return t[dow];
+}
+function phase(d){const w=weekOf(d);return ["Semana 1 · Adaptação ao retinal","Semana 2 · Adaptação ao retinal","Semana 3 · Retinal 3x por semana","Semana 4 · Ritmo completo"][w]||"Manutenção · firmeza e olhos"}
+const step=(id,amt,extra)=>({id,amt,extra});
+
+function morning(d){
+  const dow=d.getDay(); const s=[step("neutrogena","Lavar o rosto","Massageie no rosto úmido e enxágue bem.")];
+  if(dow===2||dow===5) s.push(step("patches","1 par, 15–20 min","Terça e sexta: patch embaixo dos olhos enquanto se arruma. Retire e dê batidinhas no que sobrar."));
+  s.push(step("ghk","2–3 gotas","Primeira camada, na pele seca. É o sérum de firmeza do dia."));
+  s.push(step("rollon","Passar nos dois olhos","Do canto interno para o externo, deixe absorver."));
+  s.push(step("gota","Rosto, pescoço e colo","Massageie de baixo para cima."));
+  s.push(step("natura","2 dedos cheios","Último passo. Nos dias em que quiser efeito tone-up, troque pelo Beiermei. Reaplique se ficar no sol."));
+  return s;
+}
+function night(d){
+  const c=code(d), w=weekOf(d);
+  const s=[step("neutrogena","Lavar o rosto (2x se usou maquiagem)","Tira protetor e oleosidade do dia. Seque bem.")];
+  if(c==="R"){
+    s.push(step("gueixa","1 grão de arroz","Primeiro nos olhos: funciona como barreira para o retinal não chegar perto."));
+    if(w<2) s.push(step("cicaplast","Camada bem fina","Semanas 1–2: o 'sanduíche' deixa o retinal mais confortável."));
+    s.push(step("dualcream","1 grão de ervilha","Rosto 100% seco. Evite olhos, cantos do nariz e da boca. É o último passo."));
+  } else if(c==="A"){
+    s.push(step("booster","Air Shot · 5 min","Pele SECA, sem nenhum produto. Deslize de dentro para fora."));
+    s.push(step("zpdrn","2–3 gotas + modo Booster","Aplique o sérum e passe o aparelho no modo Booster para ajudar a absorver."));
+    s.push(step("capsule","Camada + MC e Derma Shot","Aplique o creme e use os modos MC e Derma Shot (5–10 min) com movimentos para cima."));
+    s.push(step("gueixa","1 grão de arroz","Batidinhas do canto interno para o externo."));
+  } else if(c==="C"){
+    s.push(step("mpdrn","Rosto e pescoço","Batidinhas até absorver."));
+    s.push(step("porcelana","Pequena quantidade","Hidratante da noite de recuperação. Opcional: Derma Shot do Booster Pro por 5 min com o creme."));
+    s.push(step("gueixa","1 grão de arroz","Do canto interno para o externo, sem esfregar."));
+  } else if(c==="E"){
+    s.push(step("zeropore","1 pad","Pele seca. Evite olhos e boca. Espere secar."));
+    s.push(step("ampoule","Algumas gotas","Acalma depois do ácido."));
+    s.push(step("gelcream","Camada","Hidrata e refresca."));
+    s.push(step("gueixa","1 grão de arroz","Batidinhas leves."));
+  }
+  return s;
+}
+function notes(d){
+  const n=[], c=code(d), prev=code(new Date(d.getTime()-dayMs));
+  if(+strip(d)===+START) n.push({t:"Primeiro dia do plano! Nas primeiras vezes com o Booster Pro, use o nível mais baixo."});
+  if(c==="R" && weekOf(d)<2) n.push({t:"Fase de adaptação: o retinal entra 2x por semana. Descamação leve é normal."});
+  if(prev==="E"||prev==="A") n.push({t:"Ontem a pele recebeu um tratamento forte: hoje de manhã, protetor caprichado."});
+  if(c==="E") n.push({t:"Noite de Zero Pore: sem retinal e sem Air Shot hoje.",a:true});
+  return n;
+}
+
+const WD=["Domingo","Segunda","Terça","Quarta","Quinta","Sexta","Sábado"];
+const MON=["jan","fev","mar","abr","mai","jun","jul","ago","set","out","nov","dez"];
+const MONL=["janeiro","fevereiro","março","abril","maio","junho","julho","agosto","setembro","outubro","novembro","dezembro"];
+let mode=store.get("mari:mode")||"detailed";
+let sel=strip(new Date()); let calM=new Date(sel.getFullYear(),sel.getMonth(),1);
+
+function img(id,cls){
+  const p=P[id];
+  if(p.web) return `<img class="${cls} webimg" src="${p.web}" alt="${p.brand} ${p.name}" loading="lazy" referrerpolicy="no-referrer" onerror="imgFail(this,'${id}')" onload="if(this.naturalWidth<20)imgFail(this,'${id}')">`;
+  return `<img class="${cls}" src="${p.img}" alt="${p.brand} ${p.name}" loading="lazy">`;
+}
+function imgFail(el,id){el.onerror=null;el.onload=null;el.classList.remove("webimg");el.src=P[id].img}
+const brandLink=p=>p.site?`<a class="brandlink" href="${p.site}" target="_blank" rel="noopener"><img src="${FAV(p.dom)}" alt="">Site da ${p.brand}</a>`:`<span class="brandlink"><span style="width:16px;text-align:center">🏷️</span>${p.brand} · sem site oficial</span>`;
+const WL={am:"☀️ Manhã",pm:"🌙 Só noite",ampm:"☀️🌙 Os dois"};
+
+function renderSteps(el,list,slot){
+  const k=key(sel);
+  el.innerHTML=list.map((s,i)=>{const p=P[s.id]; const done=store.get(`mari:${k}:${slot}:${i}`)==="1";
+    return `<li data-i="${i}" data-slot="${slot}" class="${done?"done":""}">${img(s.id,"thumb")}
+      <div><div class="sname">${p.short} <span style="font-weight:400;color:var(--muted);font-size:12px">· ${p.brand}</span></div>
+      <div class="samt">${s.amt}</div>
+      <div class="sdet">${s.extra} <a href="#" data-prod="${s.id}" style="color:var(--accent)">Ver produto</a></div></div></li>`}).join("");
+}
+function updateRing(){
+  const lis=document.querySelectorAll("ol.steps li"); const d=[...lis].filter(l=>l.classList.contains("done")).length;
+  const pct=lis.length?d/lis.length:0;
+  document.getElementById("ringC").style.strokeDashoffset=150.8*(1-pct);
+  document.getElementById("ringT").textContent=Math.round(pct*100)+"%";
+  store.set(`mari:${key(sel)}:pct`,pct===1?"1":"0");
+}
+function renderDay(){
+  const today=strip(new Date());
+  document.getElementById("dNum").textContent=sel.getDate();
+  document.getElementById("dMon").textContent=MON[sel.getMonth()];
+  const rel=+sel===+today?"Hoje · ":(+sel===+today+dayMs?"Amanhã · ":(+sel===+today-dayMs?"Ontem · ":""));
+  document.getElementById("dTitle").textContent=rel+WD[sel.getDay()];
+  const c=code(sel);
+  if(!c){document.getElementById("dPhase").textContent="Antes do início do plano";document.getElementById("dPill").innerHTML="";
+    document.getElementById("dNotes").innerHTML='<div class="note">O plano começa na quarta, 09/12/2026.</div>';
+    document.getElementById("amSteps").innerHTML="";document.getElementById("pmSteps").innerHTML="";updateRing();return}
+  document.getElementById("dPhase").textContent=phase(sel);
+  document.getElementById("dPill").innerHTML=`<span class="pill t-${c}"><i></i>Noite de ${TYPES[c].name}</span>`;
+  document.getElementById("dNotes").innerHTML=notes(sel).map(x=>`<div class="note ${x.a?"alert":""}">${x.t}</div>`).join("");
+  renderSteps(document.getElementById("amSteps"),morning(sel),"am");
+  renderSteps(document.getElementById("pmSteps"),night(sel),"pm");
+  updateRing();
+}
+function renderCal(){
+  const y=calM.getFullYear(),mo=calM.getMonth();
+  document.getElementById("mTitle").textContent=`${MONL[mo]} ${y}`;
+  const off=(new Date(y,mo,1).getDay()+6)%7, days=new Date(y,mo+1,0).getDate(), today=strip(new Date());
+  let h=["Seg","Ter","Qua","Qui","Sex","Sáb","Dom"].map(x=>`<div class="dow">${x}</div>`).join("");
+  for(let i=0;i<off;i++) h+=`<div class="dcell empty"></div>`;
+  for(let d=1;d<=days;d++){const dt=new Date(y,mo,d), c=code(dt);
+    if(!c){h+=`<div class="dcell off">${d}</div>`;continue}
+    h+=`<div class="dcell t-${c} ${+dt===+sel?"sel":""} ${+dt===+today?"today":""} ${store.get(`mari:${key(dt)}:pct`)==="1"?"allDone":""}" data-d="${d}">${d}<span class="lab">${TYPES[c].short}</span></div>`}
+  document.getElementById("calGrid").innerHTML=h;
+  document.getElementById("legend").innerHTML=Object.keys(TYPES).map(t=>`<span class="pill t-${t}"><i></i>${TYPES[t].name}</span>`).join("")+`<span class="pill" style="background:#fff;border:1px solid var(--line);color:var(--muted)">contorno verde = dia completo</span>`;
+}
+function renderStatic(){
+  const tp={R:["gueixa","cicaplast","dualcream"],A:["booster","zpdrn","capsule","gueixa"],C:["mpdrn","porcelana","gueixa"],E:["zeropore","ampoule","gelcream"]};
+  const fq={R:"2x/sem → 3x/sem",A:"2x por semana",C:"nas outras noites",E:"a cada 2 semanas"};
+  document.getElementById("types").innerHTML=Object.keys(TYPES).map(t=>`<div class="card type"><span class="pill t-${t}"><i></i>${TYPES[t].name}</span><h4>${fq[t]}</h4><p>${TYPES[t].desc}</p><div class="tthumbs">${tp[t].map(id=>img(id,"thumb")).join("")}</div></div>`).join("");
+  document.getElementById("devModes").innerHTML=[
+   ["1. Air Shot","2–3x por semana, 5 min, na pele seca e sem produto. Deslize de dentro para fora. Cria micro-canais para os séruns entrarem."],
+   ["2. Booster","Com o sérum (PDRN Zencial). Ajuda a absorver. Pode ser diário, 5–10 min."],
+   ["3. MC (microcorrente)","Com o creme. Movimentos para cima e para fora, no contorno, bochechas e testa. Para linhas e efeito lifting."],
+   ["4. Derma Shot (EMS)","Com o creme. Pare 1–2 s em cada ponto e faça movimentos circulares. Trabalha firmeza e contorno."],
+   ["Níveis","Comece no nível mais baixo e suba aos poucos (vai até 5)."],
+   ["Quando NÃO usar","Noites de retinal e de Zero Pore, pele irritada ou machucada. Não use o Air Shot perto dos olhos."]
+  ].map(([t,x])=>`<div class="card"><b>${t}</b><p>${x}</p></div>`).join("");
+  const order=["neutrogena","patches","ghk","rollon","gota","gelcream","natura","beiermei","gueixa","cicaplast","dualcream","retinalbooster","booster","zpdrn","capsule","mpdrn","porcelana","zeropore","ampoule"];
+  const o2={pm:0,am:1,ampm:2};
+  document.getElementById("whenList").innerHTML=[...order].sort((a,b)=>o2[P[a].when]-o2[P[b].when]).map(id=>{const p=P[id];
+    return `<div class="card wrow" data-prod="${id}" style="cursor:pointer">${img(id,"thumb")}<div><h4>${p.short} <span style="font-weight:400;color:var(--muted);font-size:12px">· ${p.brand}</span></h4><p>${p.whenTxt}</p></div><span class="wbadge w-${p.when}">${WL[p.when]}</span></div>`}).join("");
+  document.getElementById("prods").innerHTML=order.map(id=>{const p=P[id];
+    return `<div class="card prod" data-prod="${id}">${img(id,"pimg")}<div class="pb"><div class="brandn">${p.brand}</div><h4>${p.name}</h4><div class="tags"><span class="tag">${p.short}</span></div><div class="use">${WL[p.when]}</div>${brandLink(p)}</div></div>`}).join("");
+  document.getElementById("tips").innerHTML=[
+   ["🧴","Um tratamento forte por noite","Retinal, Air Shot e Zero Pore nunca na mesma noite. É isso que mantém a pele firme sem irritar."],
+   ["👁️","Olhos: menos é mais","Um grão de arroz de Olhos de Gueixa dá para os dois olhos. Sempre com o dedo anelar, em batidinhas."],
+   ["🧊","Geladeira ajuda","Guardar o roll-on e os patches na geladeira deixa o efeito anti-inchaço mais forte."],
+   ["⬆️","Sempre de baixo para cima","Creme, aparelho e massagem: movimentos para cima e para fora, inclusive no pescoço."],
+   ["☀️","Protetor todo dia","O sol é a maior causa de rugas e flacidez. Reaplique a cada 2–3 horas se estiver no sol."],
+   ["⏳","Paciência","Retinal e peptídeos mostram resultado em 8 a 12 semanas. Tire uma foto por semana, na mesma luz."],
+   ["🧪","Teste antes","Produto novo? Passe um pouco atrás da orelha ou na mandíbula por 2 dias antes de usar no rosto todo."]
+  ].map(([e,t,x])=>`<div class="card tip"><div class="em">${e}</div><h4>${t}</h4><p>${x}</p></div>`).join("");
+}
+function openProd(id){
+  const p=P[id];
+  document.getElementById("sheet").innerHTML=`<button class="close" aria-label="Fechar">✕</button>${img(id,"simg")}
+   <div class="sb"><div style="font-size:12px;letter-spacing:1.2px;text-transform:uppercase;color:var(--muted)">${p.brand}</div><h3>${p.name}</h3>${brandLink(p)}
+   <dl><dt>Manhã ou noite</dt><dd>${p.whenTxt}</dd><dt>O que é</dt><dd>${p.what}</dd><dt>Para que serve</dt><dd>${p.why}</dd><dt>Como usar</dt><dd>${p.how}</dd><dt>Cuidados</dt><dd>${p.care}</dd></dl></div>`;
+  document.getElementById("modal").classList.add("open");
+}
+function applyMode(){document.body.classList.toggle("quick",mode==="quick");document.querySelectorAll(".mode button").forEach(b=>b.classList.toggle("on",b.dataset.m===mode))}
+function go(d){sel=strip(d);calM=new Date(sel.getFullYear(),sel.getMonth(),1);renderDay();renderCal()}
+document.querySelectorAll(".mode button").forEach(b=>b.onclick=()=>{mode=b.dataset.m;store.set("mari:mode",mode);applyMode()});
+document.getElementById("prev").onclick=()=>go(new Date(sel.getTime()-dayMs+36e5));
+document.getElementById("next").onclick=()=>go(new Date(sel.getTime()+dayMs+36e5));
+document.getElementById("goToday").onclick=()=>go(new Date());
+document.getElementById("mPrev").onclick=()=>{calM=new Date(calM.getFullYear(),calM.getMonth()-1,1);renderCal()};
+document.getElementById("mNext").onclick=()=>{calM=new Date(calM.getFullYear(),calM.getMonth()+1,1);renderCal()};
+document.getElementById("calGrid").onclick=e=>{const c=e.target.closest(".dcell[data-d]");if(!c)return;go(new Date(calM.getFullYear(),calM.getMonth(),+c.dataset.d));document.getElementById("hoje").scrollIntoView({behavior:"smooth"})};
+document.querySelector(".routines").addEventListener("click",e=>{
+  const a=e.target.closest("[data-prod]"); if(a){e.preventDefault();e.stopPropagation();openProd(a.dataset.prod);return}
+  const li=e.target.closest("li[data-i]"); if(!li)return;
+  const k=`mari:${key(sel)}:${li.dataset.slot}:${li.dataset.i}`;
+  li.classList.toggle("done"); li.classList.contains("done")?store.set(k,"1"):store.del(k); updateRing(); renderCal();
+});
+["prods","whenList"].forEach(id=>document.getElementById(id).addEventListener("click",e=>{if(e.target.closest(".brandlink"))return;const c=e.target.closest("[data-prod]");if(c)openProd(c.dataset.prod)}));
+document.getElementById("modal").onclick=e=>{if(e.target.id==="modal"||e.target.closest(".close"))e.currentTarget.classList.remove("open")};
+document.addEventListener("keydown",e=>{if(e.key==="Escape")document.getElementById("modal").classList.remove("open")});
+applyMode(); renderStatic(); go(new Date());
+</script>
+</body>
+</html>
