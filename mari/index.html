@@ -178,6 +178,7 @@ footer{padding:30px 0 50px;color:var(--muted);font-size:13px;text-align:center}
 :root{ --accent:#8e3b6e; --accent-soft:#f3dfeb; --bg:#f5eef3;
   --A:#2f7f8f; --As:#dcf0f3; }
 .t-A{background:var(--As);color:var(--A)} .t-A i{background:var(--A)}
+:root{--B:#a3477a;--Bs:#f6e0ec}.t-B{background:var(--Bs);color:var(--B)} .t-B i{background:var(--B)}
 .brandlink{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--muted);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:3px 9px 3px 4px;background:#fff;margin-top:8px}
 .brandlink img{width:16px;height:16px;border-radius:4px}
 .brandlink:hover{color:var(--accent);border-color:var(--accent)}
@@ -213,7 +214,7 @@ footer{padding:30px 0 50px;color:var(--muted);font-size:13px;text-align:center}
 <main class="wrap">
   <div class="hero">
     <h1>Skincare da Mari</h1>
-    <p>Foco em <b>firmeza</b>, <b>rugas</b> e <b>área dos olhos</b> (olheiras, bolsas e linhas). O plano começou na quarta, 09/12. A cada dia este site mostra exatamente o que passar, em que ordem e por quê.</p>
+    <p>Foco em <b>firmeza</b>, <b>rugas</b> e <b>área dos olhos</b> (olheiras, bolsas e linhas). O plano começou na quarta, 09/12, e usa <b>todos os produtos dela</b>, alternando os que não podem ir juntos. A cada dia este site mostra exatamente o que passar, em que ordem e por quê.</p>
     <div class="goals"><span class="goal">Firmeza e colágeno</span><span class="goal">Linhas e rugas</span><span class="goal">Olheiras e bolsas</span><span class="goal">Pele sem irritação</span></div>
     <div class="howto">
       <h4>Como usar este site</h4>
@@ -329,12 +330,12 @@ const P={
   short:"Patch de olhos",when:"ampm",whenTxt:"Qualquer horário. No plano entra de manhã, quando o inchaço está maior.",
   what:"Máscara ocular em hidrogel com 4 peptídeos, colágeno, cafeína, niacinamida, adenosina e vitamina B12.",
   why:"Cafeína e adenosina desincham; niacinamida e B12 clareiam olheiras; peptídeos e colágeno ajudam na firmeza e nas linhas.",
-  how:"Na pele limpa, coloque um par sob os olhos (parte arredondada perto do nariz). Deixe 15–20 minutos, retire e dê batidinhas no que sobrar. Pode usar também no pé de galinha ou entre as sobrancelhas.",
+  how:"Na pele limpa, coloque um par sob os olhos (parte arredondada perto do nariz). Deixe 10–20 minutos (orientação da COSRX), retire e dê batidinhas no que sobrar. Pode usar também no pé de galinha ou entre as sobrancelhas.",
   care:"Use a pinça que vem no pote para não contaminar. Guardar na geladeira deixa o efeito mais refrescante."},
  ghk:{brand:"Zencial",name:"Sérum GHK-Cu (peptídeo de cobre + colágeno + ácido hialurônico)",img:"ghk.jpg",
   web:"https://cdn.shopify.com/s/files/1/0673/0950/2681/files/Serum_GHK-Cu_em_Espiral_Azul.png?width=700",
   site:"https://zencial.com.br/products/ghkcu",dom:"zencial.com.br",
-  short:"Sérum GHK-Cu",when:"ampm",whenTxt:"Pode manhã ou noite. No plano fica de manhã, para não cruzar com retinal e ácidos à noite.",
+  short:"Sérum GHK-Cu",when:"ampm",whenTxt:"Pode manhã ou noite. No plano fica de manhã, dia sim, dia não (alterna com a ampola de centella), para não cruzar com retinal e ácidos à noite.",
   what:"Sérum com GHK-Cu (tripeptídeo de cobre), ácido hialurônico e colágeno.",
   why:"O peptídeo de cobre é um dos ativos de firmeza: estimula colágeno e elastina com uso contínuo, e o hialurônico hidrata na hora.",
   how:"2 a 3 gotas na pele limpa e seca, como primeira camada. Espalhe até absorver e siga com creme e protetor.",
@@ -350,7 +351,7 @@ const P={
  gota:{brand:"Kokeshi",name:"Creme Gel Gota de Colágeno (óleo de copaíba)",img:"gota.jpg",
   web:"https://cdn.shopify.com/s/files/1/0612/3759/2271/files/creme_gel_gota_de_colageno_044925c1-b9b6-4a12-b46e-68b8aa321de8.png?width=700",
   site:"https://www.kokeshi.com.br/products/creme-gel-facial-gota-de-colageno-kokeshi",dom:"kokeshi.com.br",
-  short:"Creme gel de colágeno",when:"ampm",whenTxt:"A marca indica manhã e noite, em rosto, pescoço e colo. No plano é o hidratante do dia.",
+  short:"Creme gel de colágeno",when:"ampm",whenTxt:"A marca indica manhã e noite, em rosto, pescoço e colo. No plano é o hidratante da manhã nos dias de colágeno (dia sim, dia não).",
   what:"Creme gel com colágeno, óleo de girassol ozonizado e óleo de copaíba.",
   why:"Hidrata sem pesar, ajuda na elasticidade e firmeza, e vai bem por baixo do protetor.",
   how:"No rosto, pescoço e colo, massageando com movimentos de baixo para cima.",
@@ -358,16 +359,16 @@ const P={
  natura:{brand:"Natura",name:"Natura Solar Facial Mista a Oleosa FPS 70",img:"natura.jpg",
   web:"https://production.na01.natura.com/dw/image/v2/BFKR_PRD/on/demandware.static/-/Sites-natura-br-storefront-catalog/default/dw5a62d176/produto-joia/background/desktop/186435.jpg?sw=700",
   site:"https://www.natura.com.br/p/protetor-solar-facial-pele-mista-a-oleosa-fps-70-natura-solar-50-ml/NATBRA-186435",dom:"natura.com.br",
-  short:"Protetor FPS 70",when:"am",whenTxt:"Toda manhã, e reaplicar durante o dia.",
+  short:"Protetor FPS 70",when:"am",whenTxt:"De manhã, dia sim, dia não (alterna com o Beiermei). Reaplicar durante o dia.",
   what:"Protetor facial FPS 70 / FPUVA 25 para pele mista a oleosa, com efeito matte.",
   why:"Sol é a principal causa de rugas e flacidez. Sem protetor, retinal e peptídeos perdem o sentido.",
   how:"Quantidade de 2 dedos cheios para rosto e pescoço, como último passo da manhã. Reaplique a cada 2–3 horas se estiver no sol.",
   care:"Obrigatório nos dias seguintes ao retinal e ao Zero Pore."},
  beiermei:{brand:"Beiermei",name:"Correcting & Preventing Multi-Shield Sunscreen FPS 80 PA+++",img:"beiermei.jpg",
-  short:"Protetor tone-up FPS 80",when:"am",whenTxt:"De manhã, como alternativa ao Natura.",
+  short:"Protetor tone-up FPS 80",when:"am",whenTxt:"De manhã, dia sim, dia não (alterna com o Natura).",
   what:"Protetor com efeito tone-up (uniformiza e ilumina o tom).",
   why:"Bom para dias em que você quer um efeito de pele mais uniforme sem maquiagem.",
-  how:"Mesma quantidade de 2 dedos, último passo da manhã. Use OU ele OU o Natura, não os dois.",
+  how:"Mesma quantidade de 2 dedos, último passo da manhã nos dias de centella. Nunca os dois protetores no mesmo dia.",
   care:"Não encontrei site oficial da marca com orientações; siga o rótulo e reaplique durante o dia."},
  dualcream:{brand:"celimax",name:"The Vita-A Retinal Shot Tightening Dual Cream",img:"dualcream.jpg",
   web:"https://media.ulta.com/i/ulta/2657155?w=700&h=700&fmt=auto",
@@ -380,18 +381,18 @@ const P={
  retinalbooster:{brand:"celimax",name:"The Vita-A Retinal Shot Tightening Booster 0,1%",img:"retinalbooster.jpg",
   web:"https://media.ulta.com/i/ulta/2650371?w=700&h=700&fmt=auto",
   site:"https://www.ulta.com/p/vita-a-retinal-01-shot-booster-treatment-pimprod2056283",dom:"celimax.co.kr",
-  short:"Booster de retinal 0,1%",when:"pm",whenTxt:"Só à noite.",
+  short:"Booster de retinal 0,1%",when:"pm",whenTxt:"SÓ À NOITE. Alterna com o creme de retinal: nunca os dois na mesma noite.",
   what:"Retinal 0,1% (o dobro do creme) com micro-espículas e Matrixyl 3000.",
-  why:"Mais forte que o creme. Fica guardado para quando a pele já estiver acostumada com o retinal.",
-  how:"A partir do mês 2, se a pele estiver tranquila: troque o creme de retinal pelo booster em 1 das noites de retinal (pouca quantidade, depois um creme).",
+  why:"Mais forte que o creme: ataca rugas e linhas com mais intensidade. Por isso entra alternando com o creme, a partir da semana 2.",
+  how:"Pouca quantidade (pontinhos do tamanho de uma cabeça de alfinete) espalhados nas áreas de rugas e no rosto, com a pele seca. Depois, sele com o Cicaplast.",
   care:"Nunca use o booster e o creme de retinal na mesma noite."},
  cicaplast:{brand:"La Roche-Posay",name:"Cicaplast Baume B5+",img:"cicaplast.jpg",
   web:"https://media.ulta.com/i/ulta/2570171?w=700&h=700&fmt=auto",
   site:"https://www.laroche-posay.com.br/",dom:"laroche-posay.com.br",
-  short:"Cicaplast",when:"ampm",whenTxt:"Qualquer horário. É reparador, pode usar quantas vezes precisar.",
+  short:"Cicaplast",when:"ampm",whenTxt:"Qualquer horário. No plano entra em toda noite de retinal, para selar e proteger.",
   what:"Bálsamo reparador com pantenol 5% e madecassoside.",
   why:"Protege e repara a barreira: é o 'SOS' do plano e o 'sanduíche' que deixa o retinal mais confortável.",
-  how:"Semanas 1–2: camada fina antes do creme de retinal. Sempre que algo arder ou descascar: um pouco por cima, só na área.",
+  how:"Noites de creme de retinal: um pouco nos cantos do nariz e da boca (e camada fina antes do retinal nas semanas 1–2). Noites de booster: camada fina por cima de tudo, para selar. E sempre que algo arder: um pouco só na área.",
   care:"Também ótimo nos cantos da boca e do nariz nas noites de retinal."},
  zpdrn:{brand:"Zencial",name:"Sérum Facial PDRN + Peptídeos + Exossomos",img:"pdrnz.jpg",
   web:"https://cdn.shopify.com/s/files/1/0673/0950/2681/files/PDRN-1.webp?width=700",
@@ -444,7 +445,7 @@ const P={
  ampoule:{brand:"SKIN1004",name:"Madagascar Centella Poremizing Fresh Ampoule",img:"ampoule.jpg",
   web:"https://cdn.shopify.com/s/files/1/0590/4538/0253/files/skin1004-ampoule-serum-poremizing-fresh-ampoule-1265119100.png?width=700",
   site:"https://skin1004.com/products/poremizing-fresh-ampoule",dom:"skin1004.com",
-  short:"Ampola de centella",when:"ampm",whenTxt:"Manhã e noite. Calmante, sem risco de manchar.",
+  short:"Ampola de centella",when:"ampm",whenTxt:"Manhã e noite. No plano: manhãs dos dias de centella e noites de Zero Pore.",
   what:"Ampola com centella, sal rosa e 9 peptídeos para poros.",
   why:"Acalma a pele depois da esfoliação e ajuda na aparência dos poros.",
   how:"Algumas gotas na pele limpa, espalhe e dê batidinhas.",
@@ -452,7 +453,7 @@ const P={
  gelcream:{brand:"SKIN1004",name:"Madagascar Centella Poremizing Light Gel Cream",img:"gelcream.jpg",
   web:"https://cdn.shopify.com/s/files/1/0590/4538/0253/files/skin1004-75ml-poremizing-light-gel-cream-1246455497.png?width=700",
   site:"https://skin1004.com/products/poremizing-light-gel-cream",dom:"skin1004.com",
-  short:"Gel creme de centella",when:"ampm",whenTxt:"Manhã e noite. Leve e refrescante.",
+  short:"Gel creme de centella",when:"ampm",whenTxt:"Manhã e noite. No plano: manhãs dos dias de centella e noites de Zero Pore.",
   what:"Gel creme leve com centella, sal rosa, aloe, niacinamida e adenosina.",
   why:"Hidrata e refresca sem pesar; ideal depois da esfoliação e em dias quentes.",
   how:"Quantidade adequada no rosto, espalhe com as palmas e dê batidinhas.",
@@ -470,7 +471,8 @@ const P={
 const START=new Date(2026,11,9);   // qua 09/12/2026
 const WEEK0=new Date(2026,11,7);   // seg da 1ª semana
 const TYPES={
- R:{name:"Retinal",short:"RET",desc:"Creme de retinal: o tratamento principal de rugas e firmeza."},
+ R:{name:"Creme de Retinal",short:"RET",desc:"Creme de retinal 0,05% (duas câmaras, com lado calmante) + Cicaplast nos cantinhos."},
+ B:{name:"Booster de Retinal",short:"RET+",desc:"Booster de retinal 0,1%, mais forte, selado com Cicaplast. Alterna com o creme a partir da semana 2."},
  A:{name:"Booster Pro",short:"APAR",desc:"Aparelho com Air Shot + sérum PDRN + creme PDRN, com Booster, MC e Derma Shot."},
  C:{name:"Recuperação",short:"REC",desc:"Sérum PDRN + creme Pele de Porcelana. Pele descansando e se reparando."},
  E:{name:"Esfoliação (Zero Pore)",short:"ZERO",desc:"Zero Pore Pad + ampola e gel creme de centella. A cada 2 semanas."}
@@ -481,23 +483,38 @@ const key=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${Str
 const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
 const weekOf=d=>Math.floor((strip(d)-WEEK0)/dayMs/7);
 
-function code(d){
+function code(d){ const c=baseCode(d); return c==="R"?rKind(d):c; }
+function baseCode(d){
   if(strip(d)<START) return null;
   const w=weekOf(d), dow=(d.getDay()+6)%7; // 0=seg
   if(w<2) return "RACRCAC"[dow];                 // semanas 1–2: retinal 2x, aparelho 2x
   const t=(w%2===0) ? "RARCRCE" : "RARCRAC";     // a partir da 3ª: retinal 3x; Zero Pore domingo a cada 2 semanas
   return t[dow];
 }
+function rKind(d){ // R nights alternate between cream (R) and booster (B) from week 2
+  if(weekOf(d)<1) return "R";
+  let n=0; for(let t=new Date(WEEK0.getTime()+7*dayMs); strip(t)<=strip(d); t=new Date(t.getTime()+dayMs+36e5)){ if(baseCode(strip(t))==="R") n++; }
+  return n%2===0 ? "B" : "R";
+}
 function phase(d){const w=weekOf(d);return ["Semana 1 · Adaptação ao retinal","Semana 2 · Adaptação ao retinal","Semana 3 · Retinal 3x por semana","Semana 4 · Ritmo completo"][w]||"Manutenção · firmeza e olhos"}
 const step=(id,amt,extra)=>({id,amt,extra});
 
+const amType=d=>(Math.round((strip(d)-START)/dayMs)%2===0)?"col":"cen";
 function morning(d){
   const dow=d.getDay(); const s=[step("neutrogena","Lavar o rosto","Massageie no rosto úmido e enxágue bem.")];
-  if(dow===2||dow===5) s.push(step("patches","1 par, 15–20 min","Terça e sexta: patch embaixo dos olhos enquanto se arruma. Retire e dê batidinhas no que sobrar."));
-  s.push(step("ghk","2–3 gotas","Primeira camada, na pele seca. É o sérum de firmeza do dia."));
-  s.push(step("rollon","Passar nos dois olhos","Do canto interno para o externo, deixe absorver."));
-  s.push(step("gota","Rosto, pescoço e colo","Massageie de baixo para cima."));
-  s.push(step("natura","2 dedos cheios","Último passo. Nos dias em que quiser efeito tone-up, troque pelo Beiermei. Reaplique se ficar no sol."));
+  if(dow===2||dow===5) s.push(step("patches","1 par, 10–20 min","Terça e sexta: patch embaixo dos olhos enquanto se arruma. Retire e dê batidinhas no que sobrar."));
+  const col=amType(d)==="col";
+  if(col){
+    s.push(step("ghk","2–3 gotas","Dia de colágeno: primeira camada, na pele seca. É o sérum de firmeza."));
+    s.push(step("rollon","Passar nos dois olhos","Do canto interno para o externo, deixe absorver."));
+    s.push(step("gota","Rosto, pescoço e colo","Massageie de baixo para cima."));
+    s.push(step("natura","2 dedos cheios","Último passo. Reaplique se ficar no sol."));
+  } else {
+    s.push(step("ampoule","Algumas gotas","Dia de centella: acalma e cuida dos poros."));
+    s.push(step("rollon","Passar nos dois olhos","Do canto interno para o externo, deixe absorver."));
+    s.push(step("gelcream","Rosto e pescoço","Hidratante leve e refrescante."));
+    s.push(step("beiermei","2 dedos cheios","Último passo, com efeito tone-up. Reaplique se ficar no sol."));
+  }
   return s;
 }
 function night(d){
@@ -506,7 +523,12 @@ function night(d){
   if(c==="R"){
     s.push(step("gueixa","1 grão de arroz","Primeiro nos olhos: funciona como barreira para o retinal não chegar perto."));
     if(w<2) s.push(step("cicaplast","Camada bem fina","Semanas 1–2: o 'sanduíche' deixa o retinal mais confortável."));
-    s.push(step("dualcream","1 grão de ervilha","Rosto 100% seco. Evite olhos, cantos do nariz e da boca. É o último passo."));
+    s.push(step("dualcream","1 grão de ervilha","Rosto 100% seco. Evite olhos, cantos do nariz e da boca."));
+    s.push(step("cicaplast","Pouquinho nos cantinhos","Cantos do nariz e da boca, que irritam mais fácil com retinal."));
+  } else if(c==="B"){
+    s.push(step("gueixa","1 grão de arroz","Primeiro nos olhos: barreira para o retinal não chegar perto."));
+    s.push(step("retinalbooster","Pontinhos pequenos","Rosto 100% seco. Pouca quantidade espalhada, mais nas rugas. Evite olhos, nariz e boca."));
+    s.push(step("cicaplast","Camada fina por cima","Sela e deixa o booster mais confortável."));
   } else if(c==="A"){
     s.push(step("booster","Air Shot · 5 min","Pele SECA, sem nenhum produto. Deslize de dentro para fora."));
     s.push(step("zpdrn","2–3 gotas + modo Booster","Aplique o sérum e passe o aparelho no modo Booster para ajudar a absorver."));
@@ -526,8 +548,10 @@ function night(d){
 }
 function notes(d){
   const n=[], c=code(d), prev=code(new Date(d.getTime()-dayMs));
-  if(+strip(d)===+START) n.push({t:"Primeiro dia do plano! Nas primeiras vezes com o Booster Pro, use o nível mais baixo."});
-  if(c==="R" && weekOf(d)<2) n.push({t:"Fase de adaptação: o retinal entra 2x por semana. Descamação leve é normal."});
+  if(+strip(d)===+START) n.push({t:"Primeiro dia! Hoje é noite de aparelho: vá com calma no Air Shot (nível baixo)."});
+  if((c==="R"||c==="B") && weekOf(d)<2) n.push({t:"Fase de adaptação: o retinal entra 2x por semana. Descamação leve é normal."});
+  if(c==="B" && weekOf(d)===1) n.push({t:"Primeira vez com o booster de retinal 0,1%: use bem pouco hoje.",a:true});
+  n.push({t:amType(d)==="col"?"Manhã de colágeno: GHK-Cu + creme gel de colágeno + protetor Natura.":"Manhã de centella: ampola + gel creme de centella + protetor Beiermei."});
   if(prev==="E"||prev==="A") n.push({t:"Ontem a pele recebeu um tratamento forte: hoje de manhã, protetor caprichado."});
   if(c==="E") n.push({t:"Noite de Zero Pore: sem retinal e sem Air Shot hoje.",a:true});
   return n;
@@ -593,8 +617,8 @@ function renderCal(){
   document.getElementById("legend").innerHTML=Object.keys(TYPES).map(t=>`<span class="pill t-${t}"><i></i>${TYPES[t].name}</span>`).join("")+`<span class="pill" style="background:#fff;border:1px solid var(--line);color:var(--muted)">contorno verde = dia completo</span>`;
 }
 function renderStatic(){
-  const tp={R:["gueixa","cicaplast","dualcream"],A:["booster","zpdrn","capsule","gueixa"],C:["mpdrn","porcelana","gueixa"],E:["zeropore","ampoule","gelcream"]};
-  const fq={R:"2x/sem → 3x/sem",A:"2x por semana",C:"nas outras noites",E:"a cada 2 semanas"};
+  const tp={R:["gueixa","dualcream","cicaplast"],B:["gueixa","retinalbooster","cicaplast"],A:["booster","zpdrn","capsule","gueixa"],C:["mpdrn","porcelana","gueixa"],E:["zeropore","ampoule","gelcream"]};
+  const fq={R:"alterna com o booster",B:"a partir da semana 2",A:"2x por semana",C:"nas outras noites",E:"a cada 2 semanas"};
   document.getElementById("types").innerHTML=Object.keys(TYPES).map(t=>`<div class="card type"><span class="pill t-${t}"><i></i>${TYPES[t].name}</span><h4>${fq[t]}</h4><p>${TYPES[t].desc}</p><div class="tthumbs">${tp[t].map(id=>img(id,"thumb")).join("")}</div></div>`).join("");
   document.getElementById("devModes").innerHTML=[
    ["1. Air Shot","2–3x por semana, 5 min, na pele seca e sem produto. Deslize de dentro para fora. Cria micro-canais para os séruns entrarem."],
@@ -602,7 +626,7 @@ function renderStatic(){
    ["3. MC (microcorrente)","Com o creme. Movimentos para cima e para fora, no contorno, bochechas e testa. Para linhas e efeito lifting."],
    ["4. Derma Shot (EMS)","Com o creme. Pare 1–2 s em cada ponto e faça movimentos circulares. Trabalha firmeza e contorno."],
    ["Níveis","Comece no nível mais baixo e suba aos poucos (vai até 5)."],
-   ["Quando NÃO usar","Noites de retinal e de Zero Pore, pele irritada ou machucada. Não use o Air Shot perto dos olhos."]
+   ["Quando NÃO usar","Noites de retinal (creme ou booster) e de Zero Pore, pele irritada ou machucada. Não use o Air Shot perto dos olhos."]
   ].map(([t,x])=>`<div class="card"><b>${t}</b><p>${x}</p></div>`).join("");
   const order=["neutrogena","patches","ghk","rollon","gota","gelcream","natura","beiermei","gueixa","cicaplast","dualcream","retinalbooster","booster","zpdrn","capsule","mpdrn","porcelana","zeropore","ampoule"];
   const o2={pm:0,am:1,ampm:2};
@@ -611,7 +635,8 @@ function renderStatic(){
   document.getElementById("prods").innerHTML=order.map(id=>{const p=P[id];
     return `<div class="card prod" data-prod="${id}">${img(id,"pimg")}<div class="pb"><div class="brandn">${p.brand}</div><h4>${p.name}</h4><div class="tags"><span class="tag">${p.short}</span></div><div class="use">${WL[p.when]}</div>${brandLink(p)}</div></div>`}).join("");
   document.getElementById("tips").innerHTML=[
-   ["🧴","Um tratamento forte por noite","Retinal, Air Shot e Zero Pore nunca na mesma noite. É isso que mantém a pele firme sem irritar."],
+   ["🧴","Um tratamento forte por noite","Creme de retinal, booster de retinal, Air Shot e Zero Pore: cada um na sua noite. Os dois retinais se alternam, nunca juntos."],
+   ["🔁","Manhãs alternadas","Dia de colágeno (GHK-Cu + Gota de Colágeno + Natura) e dia de centella (ampola + gel creme + Beiermei). Assim todos os produtos entram sem sobrecarregar."],
    ["👁️","Olhos: menos é mais","Um grão de arroz de Olhos de Gueixa dá para os dois olhos. Sempre com o dedo anelar, em batidinhas."],
    ["🧊","Geladeira ajuda","Guardar o roll-on e os patches na geladeira deixa o efeito anti-inchaço mais forte."],
    ["⬆️","Sempre de baixo para cima","Creme, aparelho e massagem: movimentos para cima e para fora, inclusive no pescoço."],
