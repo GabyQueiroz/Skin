@@ -548,7 +548,7 @@ function night(d){
 }
 function notes(d){
   const n=[], c=code(d), prev=code(new Date(d.getTime()-dayMs));
-  if(+strip(d)===+START) n.push({t:"Primeiro dia! Hoje é noite de aparelho: vá com calma no Air Shot (nível baixo)."});
+  if(+strip(d)===+START) n.push({t:"Primeiro dia do plano! Nas primeiras vezes com o Booster Pro, use o nível mais baixo."});
   if((c==="R"||c==="B") && weekOf(d)<2) n.push({t:"Fase de adaptação: o retinal entra 2x por semana. Descamação leve é normal."});
   if(c==="B" && weekOf(d)===1) n.push({t:"Primeira vez com o booster de retinal 0,1%: use bem pouco hoje.",a:true});
   n.push({t:amType(d)==="col"?"Manhã de colágeno: GHK-Cu + creme gel de colágeno + protetor Natura.":"Manhã de centella: ampola + gel creme de centella + protetor Beiermei."});
