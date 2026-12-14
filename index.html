@@ -296,10 +296,10 @@ const P={
   why:"É o sérum clareador mais completo da lista: o TXA e a arbutina agem nas manchas e no melasma, e a niacinamida uniformiza e fortalece a barreira.",
   how:"2–3 gotas na pele limpa, antes do creme. De manhã, protetor por cima.",
   care:"Não passe junto com a niacinamida da The Ordinary na mesma rotina: as duas têm 10% de niacinamida e juntas podem avermelhar. Por isso elas se alternam no plano."},
- micelar:{brand:"Avène",name:"Cleanance Água Micelar",img:null,ph:"💧",color:"#4fa3a5",web:"https://media-pierre-fabre.wedia-group.com/api/wedia/dam/transform/u5wa3z31qn5se1kh7dspe3u9yazn6eiuwr4heno/out?t=resize&height=600",when:"ampm",whenTxt:"Uso diário, manhã ou noite. Limpeza suave, sem risco de manchar.",short:"Água micelar Avène",
+ micelar:{brand:"Avène",name:"Cleanance Água Micelar",img:null,ph:"💧",color:"#4fa3a5",web:"https://media-pierre-fabre.wedia-group.com/api/wedia/dam/transform/u5wa3z31qn5se1kh7dspe3u9yazn6eiuwr4heno/out?t=resize&height=600",when:"ampm",whenTxt:"Uso diário. Pode de manhã sem enxaguar: não tem ácido nem nada que sensibilize ao sol. Depois é só seguir a rotina e terminar com protetor.",short:"Água micelar Avène",
   what:"Água micelar para pele mista a oleosa, com água termal de Avène, glicerina e ácido glutâmico.",
   why:"Limpa, remove maquiagem e tira o excesso de oleosidade de forma suave, sem esfregar.",
-  how:"Molhe um algodão e passe no rosto (e nas pálpebras) até o algodão sair limpo. Se sentir resíduo, enxágue com água.",
+  how:"Molhe um algodão e passe no rosto (e nas pálpebras) até o algodão sair limpo. Não precisa enxaguar: espere secar e siga a rotina.",
   care:"É feita para pele oleosa: se a pele estiver seca ou descamando, use só no rosto, sem insistir, e siga com hidratante."},
  celimaxPad:{brand:"Celimax",name:"Pore + Dark Spot Brightening Pad",img:"celimax-pad.jpg",web:"https://media.ulta.com/i/ulta/2650396?w=700&h=700&fmt=auto",when:"ampm",whenTxt:"A marca libera uso diário, manhã e noite. Tem ácidos suaves, então de manhã o protetor é obrigatório. No plano ele fica nas manhãs e nunca vai junto com o retinal.",short:"Pad clareador",
   what:"Pads com ácido tranexâmico, niacinamida, Melazero V2, ácido hialurônico e ácidos suaves de frutas (AHA, BHA e PHA).",
@@ -445,8 +445,7 @@ function morning(p,d){
   const pl=PEOPLE[p], ds=dsOf(d);
   const prev=base(code(p,new Date(d.getTime()-dayMs))||"C");
   const tonight=base(code(p,d));
-  const s= p==="musa" ? [step("limpador","Lavar o rosto","Pele limpa para receber os produtos.")]
-                      : [step("micelar","Algodão no rosto","Limpeza suave da manhã, sem ressecar. Se sentir resíduo, enxágue.")];
+  const s=[step("micelar","Algodão no rosto","Limpeza suave da manhã. Não precisa enxaguar: espere secar e siga.")];
   const usePad=pl.padMorning(d.getDay(),prev,tonight,ds);
   const afterStrong=["E","X"].includes(prev);
   if(usePad) s.push(step("celimaxPad","1 pad no rosto todo",p==="musa"?"Deixe 3–5 min em cima das áreas de melasma antes de retirar.":"Hoje é dia de pad clareador."));
@@ -467,8 +466,7 @@ function morning(p,d){
 function night(p,d){
   const pl=PEOPLE[p], ds=dsOf(d), c=code(p,d), t=base(c);
   const s= p==="musa"
-    ? [step("micelar","Algodão no rosto","Primeira limpeza: tira o protetor com cor e a oleosidade do dia, sem esfregar."),
-       step("limpador","Lavar o rosto","Segunda limpeza: tira o resto. Seque bem.")]
+    ? [step("limpador","Lavar bem o rosto","Tira o protetor com cor e a oleosidade do dia. Seque bem.")]
     : [step("oleo","2–3 pumps, rosto seco","Massageie, emulsione com água e enxágue."),
        step("limpador","Lavar o rosto","Segunda limpeza: tira o resto do óleo.")];
   if(t==="R"){
@@ -619,11 +617,11 @@ function renderStatic(){
 function usage(id){
   const m=person==="musa";
   return {
-   oleo:"Toda noite, 1º passo",limpador:m?"De manhã, e à noite depois da água micelar":"À noite, depois do óleo",
+   oleo:"Toda noite, 1º passo",limpador:m?"Toda noite":"À noite, depois do óleo",
    celimaxPad:"Manhãs depois de noite de recuperação",
    niacinamida:m?"Noites de recuperação":"Manhãs sem pad, dia sim dia não (alterna com o Anua TXA)",
    anuaTxa:m?"Toda manhã (menos depois do Zero Pore)":"Manhãs sem pad, dia sim dia não (alterna com a niacinamida)",
-   micelar:m?"Toda noite, primeira limpeza":"Toda manhã, para limpar",
+   micelar:"Toda manhã, sem enxaguar",
    aplbSerum:m?"Só nas noites de recuperação":"Toda manhã e nas noites sem retinal",aplbCreme:"Toda manhã, e sanduíche nas 2 primeiras semanas",
    cicaplast:"Toda manhã (fina), e sanduíche nas 2 primeiras semanas",pdrn:"Toda noite, último passo",
    retinal:"Noites de retinal",numbuzin:"Noites de retinal, nos olhos",anua:m?"Pescoço e colo: noite sim, noite não nas 2 primeiras semanas, depois toda noite":"Noites de retinal, no pescoço (a partir da semana 2)",
