@@ -291,12 +291,22 @@ const P={
   why:"Tira oleosidade, suor, sujeira e, à noite, o protetor solar, deixando a pele pronta para os outros produtos.",
   how:"Pouca quantidade com água morna ou fria, massageando por uns 30 segundos, e enxágue bem. Seque com toalha limpa, sem esfregar.",
   care:"Evite água quente e esfregar forte, porque isso resseca e irrita."},
+ anuaTxa:{brand:"Anua",name:"Niacinamide 10% + TXA 4% Serum",img:null,ph:"TXA",color:"#c48aa8",web:"https://cdn.shopify.com/s/files/1/0753/1429/9158/files/anua-global-ampoule-serum-niacinamide-10-txa-4-serum-for-brightening-and-dark-spots-1239193722.jpg?width=700",when:"ampm",whenTxt:"Manhã e noite. Se usar de manhã, finalize com protetor FPS 30 ou mais.",short:"Sérum Anua TXA",
+  what:"Sérum leve com niacinamida 10%, ácido tranexâmico (TXA) 4% e arbutina 2%.",
+  why:"É o sérum clareador mais completo da lista: o TXA e a arbutina agem nas manchas e no melasma, e a niacinamida uniformiza e fortalece a barreira.",
+  how:"2–3 gotas na pele limpa, antes do creme. De manhã, protetor por cima.",
+  care:"Não passe junto com a niacinamida da The Ordinary na mesma rotina: as duas têm 10% de niacinamida e juntas podem avermelhar. Por isso elas se alternam no plano."},
+ micelar:{brand:"Avène",name:"Cleanance Água Micelar",img:null,ph:"💧",color:"#4fa3a5",web:"https://media-pierre-fabre.wedia-group.com/api/wedia/dam/transform/u5wa3z31qn5se1kh7dspe3u9yazn6eiuwr4heno/out?t=resize&height=600",when:"ampm",whenTxt:"Uso diário, manhã ou noite. Limpeza suave, sem risco de manchar.",short:"Água micelar Avène",
+  what:"Água micelar para pele mista a oleosa, com água termal de Avène, glicerina e ácido glutâmico.",
+  why:"Limpa, remove maquiagem e tira o excesso de oleosidade de forma suave, sem esfregar.",
+  how:"Molhe um algodão e passe no rosto (e nas pálpebras) até o algodão sair limpo. Se sentir resíduo, enxágue com água.",
+  care:"É feita para pele oleosa: se a pele estiver seca ou descamando, use só no rosto, sem insistir, e siga com hidratante."},
  celimaxPad:{brand:"Celimax",name:"Pore + Dark Spot Brightening Pad",img:"celimax-pad.jpg",web:"https://media.ulta.com/i/ulta/2650396?w=700&h=700&fmt=auto",when:"ampm",whenTxt:"A marca libera uso diário, manhã e noite. Tem ácidos suaves, então de manhã o protetor é obrigatório. No plano ele fica nas manhãs e nunca vai junto com o retinal.",short:"Pad clareador",
   what:"Pads com ácido tranexâmico, niacinamida, Melazero V2, ácido hialurônico e ácidos suaves de frutas (AHA, BHA e PHA).",
   why:"Clareia manchas (o tranexâmico age na produção e na migração da melanina), refina poros e dá viço.",
   how:"Passe no rosto limpo, evitando os olhos. Para manchas, pode deixar 3–5 min em cima da área como mini-máscara.",
   care:"Tem ácidos suaves: não use na mesma noite do retinal nem no dia de esfoliação."},
- niacinamida:{brand:"The Ordinary",name:"Niacinamide 10% + Zinc 1%",img:"niacinamida.jpg",web:"https://media.ulta.com/i/ulta/2551167?w=700&h=700&fmt=auto",when:"ampm",whenTxt:"A The Ordinary indica manhã e noite. Não deixa a pele sensível ao sol. No plano entra de manhã.",short:"Niacinamida",
+ niacinamida:{brand:"The Ordinary",name:"Niacinamide 10% + Zinc 1%",img:"niacinamida.jpg",web:"https://media.ulta.com/i/ulta/2551167?w=700&h=700&fmt=auto",when:"ampm",whenTxt:"A The Ordinary indica manhã e noite. Não deixa a pele sensível ao sol. Alterna com o sérum Anua TXA (nunca os dois juntos).",short:"Niacinamida",
   what:"Sérum de niacinamida (vitamina B3) 10% com zinco.",
   why:"Uniformiza o tom, ajuda nas manchas, controla oleosidade, fortalece a barreira e melhora a aparência dos poros.",
   how:"2–3 gotas espalhadas no rosto, antes do sérum e do creme.",
@@ -372,7 +382,7 @@ const PEOPLE={
   after:w=> w%2===0 ? "RCRCRCE" : "RCRCCXC",
   phase:ds=>["Semana 1 · Adaptação","Semana 2 · Entra a esfoliação","Semana 3 · Teste do Exosome","Semana 4 · Retinal 3x, se a pele permitir"][Math.floor(ds/7)] || "Manutenção · ritmo do mês 2",
   padMorning:(dow,prev,tonight)=> prev==="C" && tonight!=="E" && tonight!=="X",
-  products:["oleo","limpador","celimaxPad","niacinamida","aplbSerum","aplbCreme","pdrn","retinal","numbuzin","anua","zeroPore","exosome","protetor"],
+  products:["micelar","oleo","limpador","celimaxPad","anuaTxa","niacinamida","aplbSerum","aplbCreme","pdrn","retinal","numbuzin","anua","zeroPore","exosome","protetor"],
   unused:[],
   special:{17:"Hoje: faça o teste do Exosome Shot numa área pequena da mandíbula. Se não arder forte nem ficar vermelho por horas, está liberado para sábado."},
   tips:[
@@ -394,7 +404,7 @@ const PEOPLE={
   after:w=> w%2===0 ? "RCCRCCC" : "RCCRCCE",
   phase:ds=>["Semana 1 · Adaptação","Semana 2 · Entra a esfoliação suave","Semana 3 · Consolidando","Semana 4 · Ritmo completo"][Math.floor(ds/7)] || "Manutenção · clarear e firmar",
   padMorning:(dow,prev,tonight)=> prev==="C" && tonight!=="E",
-  products:["limpador","celimaxPad","niacinamida","aplbSerum","cicaplast","pdrn","retinal","numbuzin","anua","zeroPore","protetor","exosome","aplbCreme"],
+  products:["micelar","limpador","celimaxPad","anuaTxa","niacinamida","aplbSerum","cicaplast","pdrn","retinal","numbuzin","anua","zeroPore","protetor","exosome","aplbCreme"],
   unused:["exosome","aplbCreme"],
   retinalNote:"Na Musa o retinal fica em 2x por semana: ele tem micro-espículas, e na pele com melasma irritação demais pode escurecer a mancha.",
   unusedWhy:{exosome:"Não usar: as espículas inflamam, e na pele com melasma isso pode escurecer a mancha.",aplbCreme:"Substituído pelo Cicaplast B5+."},
@@ -435,27 +445,30 @@ function morning(p,d){
   const pl=PEOPLE[p], ds=dsOf(d);
   const prev=base(code(p,new Date(d.getTime()-dayMs))||"C");
   const tonight=base(code(p,d));
-  const s=[step("limpador","Lavar o rosto","Pele limpa para receber os produtos.")];
+  const s= p==="musa" ? [step("limpador","Lavar o rosto","Pele limpa para receber os produtos.")]
+                      : [step("micelar","Algodão no rosto","Limpeza suave da manhã, sem ressecar. Se sentir resíduo, enxágue.")];
   const usePad=pl.padMorning(d.getDay(),prev,tonight,ds);
   const afterStrong=["E","X"].includes(prev);
   if(usePad) s.push(step("celimaxPad","1 pad no rosto todo",p==="musa"?"Deixe 3–5 min em cima das áreas de melasma antes de retirar.":"Hoje é dia de pad clareador."));
   if(p==="musa"){
-    if(!afterStrong) s.push(step("niacinamida","2–3 gotas","Reforça o clareamento do melasma junto com o tranexâmico."));
+    if(!afterStrong) s.push(step("anuaTxa","2–3 gotas","Sérum principal contra o melasma: TXA + arbutina + niacinamida, toda manhã."));
   } else {
-    if(!usePad && !afterStrong) s.push(step("niacinamida","2–3 gotas","Clareia e controla a oleosidade."));
+    if(!usePad && !afterStrong) s.push(ds%2===0 ? step("anuaTxa","2–3 gotas","Clareia sardinhas e manchinhas. Alterna com a niacinamida da The Ordinary.")
+                                               : step("niacinamida","2–3 gotas","Clareia e controla a oleosidade. Alterna com o sérum Anua TXA."));
   }
   if(p!=="musa") s.push(step("aplbSerum","2–3 gotas","Hidratação e calma."));
   s.push(step(pl.cream,p==="musa"?"Camada fina":"1 avelã, inclusive em volta dos olhos",p==="musa"?"Espalhe bem e espere 2 minutos antes do protetor.":"Fica ótimo por baixo do protetor."));
   s.push(step("protetor","2 dedos cheios (rosto e pescoço)",p==="musa"?"Use a versão com cor. Reaplique a cada 2–3 h, mesmo em casa perto de janela.":"Reaplique se sair de casa."));
   const notes=[];
-  if(afterStrong) notes.push("Manhã depois de esfoliação/Exosome: sem pad e sem niacinamida. Só hidratar e proteger.");
+  if(afterStrong) notes.push("Manhã depois de esfoliação/Exosome: sem pad e sem séruns clareadores. Só hidratar e proteger.");
   return {steps:s,notes};
 }
 
 function night(p,d){
   const pl=PEOPLE[p], ds=dsOf(d), c=code(p,d), t=base(c);
   const s= p==="musa"
-    ? [step("limpador","Lavar bem o rosto","Capriche para tirar todo o protetor do dia (se precisar, lave duas vezes). Seque bem.")]
+    ? [step("micelar","Algodão no rosto","Primeira limpeza: tira o protetor com cor e a oleosidade do dia, sem esfregar."),
+       step("limpador","Lavar o rosto","Segunda limpeza: tira o resto. Seque bem.")]
     : [step("oleo","2–3 pumps, rosto seco","Massageie, emulsione com água e enxágue."),
        step("limpador","Lavar o rosto","Segunda limpeza: tira o resto do óleo.")];
   if(t==="R"){
@@ -466,7 +479,7 @@ function night(p,d){
     if(p!=="musa" && ds>=7) s.push(step("anua","Pescoço e colo","Deslize a ponta de gua sha de baixo para cima."));
   } else if(t==="C"){
     s.push(step("aplbSerum","2–3 gotas","Acalma e hidrata."));
-    if(p==="musa") s.push(step("niacinamida","2 gotas (opcional)","Mais um reforço contra o melasma, se a pele estiver tranquila."));
+    if(p==="musa") s.push(step("niacinamida","2–3 gotas","Reforço noturno contra o melasma (de manhã já foi o Anua TXA)."));
     s.push(step("pdrn","Camada generosa","Noite de reparo: capriche se estiver descamando."));
   } else if(t==="E"){
     s.push(step("zeroPore","1 pad",p==="musa"?"Passada leve, sem esfregar. Ardeu, lave na hora.":"Evite olhos e boca. Espere secar."));
@@ -606,9 +619,11 @@ function renderStatic(){
 function usage(id){
   const m=person==="musa";
   return {
-   oleo:"Toda noite, 1º passo",limpador:m?"Manhã e noite":"De manhã, e à noite depois do óleo",
+   oleo:"Toda noite, 1º passo",limpador:m?"De manhã, e à noite depois da água micelar":"À noite, depois do óleo",
    celimaxPad:"Manhãs depois de noite de recuperação",
-   niacinamida:m?"Toda manhã (e opcional nas noites de recuperação)":"Manhãs sem o pad Celimax",
+   niacinamida:m?"Noites de recuperação":"Manhãs sem pad, dia sim dia não (alterna com o Anua TXA)",
+   anuaTxa:m?"Toda manhã (menos depois do Zero Pore)":"Manhãs sem pad, dia sim dia não (alterna com a niacinamida)",
+   micelar:m?"Toda noite, primeira limpeza":"Toda manhã, para limpar",
    aplbSerum:m?"Só nas noites de recuperação":"Toda manhã e nas noites sem retinal",aplbCreme:"Toda manhã, e sanduíche nas 2 primeiras semanas",
    cicaplast:"Toda manhã (fina), e sanduíche nas 2 primeiras semanas",pdrn:"Toda noite, último passo",
    retinal:"Noites de retinal",numbuzin:"Noites de retinal, nos olhos",anua:m?"Pescoço e colo: noite sim, noite não nas 2 primeiras semanas, depois toda noite":"Noites de retinal, no pescoço (a partir da semana 2)",
